@@ -335,7 +335,7 @@ body.sintesis .seg[data-filtro]{display:none}
     <div class="bar">
       <button class="brand" id="home" title="Índice"><b>Grammatica</b><span>Morfología latina</span></button>
       <div class="spacer"></div>
-      <a class="cruce" href="vox-latin-espanol.html" title="Abrir el diccionario Vox">Diccionario ↗</a>
+      <a class="cruce" id="cruceVox" href="vox-latin-espanol.html" title="Abrir el diccionario Vox">Diccionario ↗</a>
       <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
@@ -356,12 +356,13 @@ body.sintesis .seg[data-filtro]{display:none}
 <main class="wrap ancho">
   <section id="resultados" hidden></section>
   <section class="vista" id="vista"></section>
-  <p class="note">Transcrito del original escaneado (morfología: nombres, adjetivos, adverbios, verbos regulares e irregulares). Las desinencias van resaltadas.<br>Pulsa un modelo para abrirlo en el diccionario Vox. Uso personal.</p>
+  <p class="note" id="pie">Transcrito del original escaneado (morfología: nombres, adjetivos, adverbios, verbos regulares e irregulares). Las desinencias van resaltadas.<br>Pulsa un modelo para abrirlo en el diccionario Vox. Uso personal.</p>
 </main>
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
+const LIBRE = /*__LIBRE__*/false;  // versión pública: sin lo que procede del libro ni enlaces al diccionario
 // ——— Utilidades para escribir los paradigmas con poco texto ———
 // P("port", "ō ās at") → ["portō","portās","portat"]
 const P = (raiz, des) => des.split(" ").map(d => d === "–" ? "–" : raiz + d);
@@ -466,7 +467,7 @@ const SECCIONES = [
       tiempo("Pretérito perfecto", [P("portāv","ī istī it imus istis ērunt"), P("docu","ī istī it imus istis ērunt"), P("trāx","ī istī it imus istis ērunt"), P("audīv","ī istī it imus istis ērunt"), P("cēp","ī istī it imus istis ērunt")]),
       tiempo("Futuro perfecto", [P("portāv","erō eris erit erimus eritis erint"), P("docu","erō eris erit erimus eritis erint"), P("trāx","erō eris erit erimus eritis erint"), P("audīv","erō eris erit erimus eritis erint"), P("cēp","erō eris erit erimus eritis erint")]),
       tiempo("Pretérito pluscuamperfecto", [P("portāv","eram erās erat erāmus erātis erant"), P("docu","eram erās erat erāmus erātis erant"), P("trāx","eram erās erat erāmus erātis erant"), P("audīv","eram erās erat erāmus erātis erant"), P("cēp","eram erās erat erāmus erātis erant")])],
-      notas:{1:"En el original, «trahimus»: errata por trahitis."}}},
+      notas:{1:"§En el original, «trahimus»: errata por trahitis."}}},
     {nota:"<b>capiō</b> pertenece a un grupo de verbos que se conjugan en unas formas como la 3.ª (p. ej. <i>trahō</i>) y en otras —las que van en cursiva— como la 4.ª (p. ej. <i>audiō</i>)."},
     {txt:"Los romanos usaban el <b>presente histórico</b> para contar con viveza sucesos pasados:"},
     {cita:["fūr per fenestram intrāvit. circumspexit; sed omnia tacita erant. subitō sonitum <b>audit</b>; ē tablīnō canis sē <b>praecipitat</b>. fūr effugere <b>cōnātur</b>; <b>lātrat</b> canis; <b>irrumpunt</b> servī et fūrem <b>comprehendunt</b>.","Entró un ladrón por la ventana. Miró a su alrededor; pero todo estaba en silencio. De repente escucha un ruido; un perro sale de repente del estudio. El ladrón intenta escapar; el perro ladra; los esclavos acuden a toda prisa y detienen al ladrón."]},
@@ -500,7 +501,7 @@ const SECCIONES = [
     {txt:"El subjuntivo no tiene futuro imperfecto ni futuro perfecto. En su lugar se usa el <b>participio futuro</b> con el presente o el imperfecto de subjuntivo de <i>sum</i>:"},
     {cita:["nesciunt quandō amīcus tuus <b>adventūrus sit</b>.","No saben cuándo va a llegar tu amigo."]},
     {cita:["puerī in animō volvēbant num Imperātor sē <b>pūnītūrus esset</b>.","Los niños reflexionaban sobre si el emperador iba a castigarlos. O bien: … si el emperador los castigaría."]},
-    {nota:"Algunos verbos abrevian (véase 7b) las formas del pretérito perfecto y pluscuamperfecto de subjuntivo: <span class='la'>portāssem</span> = <span class='la'>portāvissem</span>; <span class='la'>audierit</span> = <span class='la'>audīverit</span>."}]},
+    {nota:"Algunos verbos abrevian, como en el indicativo, las formas del pretérito perfecto y pluscuamperfecto de subjuntivo: <span class='la'>portāssem</span> = <span class='la'>portāvissem</span>; <span class='la'>audierit</span> = <span class='la'>audīverit</span>."}]},
   {id:"v-sp", n:"7e", t:"Subjuntivo pasivo", b:[
     {verbo:{des:true, tiempos:[
       tiempo("Presente", [P("port","er ēris ētur ēmur ēminī entur"), P("doc","ear eāris eātur eāmur eāminī eantur"), P("trah","ar āris ātur āmur āminī antur"), P("aud","iar iāris iātur iāmur iāminī iantur"), P("~cap","iar iāris iātur iāmur iāminī iantur")]),
@@ -519,8 +520,8 @@ const SECCIONES = [
       tiempo("Pretérito perfecto", [P("fu","ī istī it imus istis ērunt"),P("potu","ī istī it imus istis ērunt"),P("i","ī^2 istī it imus istis ērunt"),P("volu","ī istī it imus istis ērunt"),P("tul","ī istī it imus istis ērunt"),["factus sum^3","factus es","factus est","factī sumus","factī estis","factī sunt"]]),
       tiempo("Futuro perfecto", [P("fu","erō eris erit erimus eritis erint"),P("potu","erō eris erit erimus eritis erint"),P("i","erō eris erit erimus eritis erint"),P("volu","erō eris erit erimus eritis erint"),P("tul","erō eris erit erimus eritis erint"),["factus erō","factus eris","factus erit","factī erimus","factī eritis","factī erunt"]]),
       tiempo("Pretérito pluscuamperfecto", [P("fu","eram erās erat erāmus erātis erant"),P("potu","eram erās erat erāmus erātis erant"),P("i","eram erās erat erāmus erātis erant"),P("volu","eram erās erat erāmus erātis erant"),P("tul","eram erās erat erāmus erātis erant"),["factus eram","factus erās","factus erat","factī erāmus","factī erātis","factī erant"]])],
-      notas:{2:"A veces con -v-: īvī, īvistī…; īverō…; īveram…", 3:"Los tiempos de perfecto de fīō son los de la pasiva de faciō (factus sum…). En el original van con asteriscos y la nota está cortada en el escaneo; se completa aquí."}}},
-    {nota:"Desde el perfecto, el original da solo las dos primeras personas («etc.»): las demás siguen las desinencias regulares del perfecto."}]},
+      notas:{2:"A veces con -v-: īvī, īvistī…; īverō…; īveram…", 3:"Los tiempos de perfecto de fīō son los de la pasiva de faciō (factus sum…)."}}},
+    {nota:"Desde el perfecto, el original da solo las dos primeras personas («etc.»): las demás siguen las desinencias regulares del perfecto.", priv:true}]},
   {id:"i-sub", n:"9.2", t:"Subjuntivo", b:[
     {verbo:{irr:true, des:false, tiempos:[
       tiempo("Presente", [P("s","im īs it īmus ītis int"),P("poss","im īs it īmus ītis int"),P("e","am ās at āmus ātis ant"),P("vel","im īs it īmus ītis int"),P("fer","am ās at āmus ātis ant"),P("fī","am ās at āmus ātis ant")]),
@@ -537,7 +538,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const plano = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/j/g, "i").replace(/v/g, "u");
 const VOX = "vox-latin-espanol.html#q=";
-const linkVox = (w) => '<a href="' + VOX + encodeURIComponent(plano(w.trim()).replace(/[^a-z]/g, "")) + '" title="Abrir «' + esc(w.trim()) + '» en el diccionario">' + esc(w.trim()) + "</a>";
+const linkVox = (w) => LIBRE ? esc(w.trim()) : '<a href="' + VOX + encodeURIComponent(plano(w.trim()).replace(/[^a-z]/g, "")) + '" title="Abrir «' + esc(w.trim()) + '» en el diccionario">' + esc(w.trim()) + "</a>";
 const INDICE = [];  // {forma, plano, donde, sec, ap, celda}
 
 function limpia(c){ return String(c).replace(/^~/, "").replace(/\^\d+$/, ""); }
@@ -558,7 +559,8 @@ function celda(valor, raiz, nota, ctx){
   if (v === "–") html = '<span class="vac">–</span>';
   else if (raiz && v.startsWith(raiz) && v.length > raiz.length && !/\s/.test(v)) html = esc(raiz) + "<b>" + esc(v.slice(raiz.length)) + "</b>";
   else html = esc(v);
-  if (m && nota && nota[m[1]]) html += '<sup title="' + esc(nota[m[1]]) + '">' + m[1] + "</sup>";
+  const nt = m && nota && nota[m[1]];
+  if (nt && !(LIBRE && nt.startsWith("§"))) html += '<sup title="' + esc(nt.replace(/^§/, "")) + '">' + m[1] + "</sup>";
   const id = "c" + (INDICE.length);
   if (v !== "–") v.split(/\s*\/\s*/).filter(Boolean).forEach(f => { f = f.replace(/\s*\(.*$/, ""); if (f) INDICE.push({forma:f, p:plano(f), donde:ctx(), sec:ctx.sec, celda:id, meta:Object.assign({}, ctx.meta || {})}); });
   return '<td id="' + id + '"' + (it ? ' class="it" title="Como la 4.ª conjugación"' : "") + ctx.attr + ">" + html + "</td>";
@@ -648,11 +650,12 @@ function tablaVerbo(V, sec, apT, apId){
     sx += "</tr>";
   }
   h = '<div class="v-comp">' + h + "</div>" + sx + "</tbody></table></div>";
-  if (V.notas) h += Object.entries(V.notas).map(([n, t]) => '<p class="ref"><sup>' + n + "</sup> " + esc(t) + "</p>").join("");
+  if (V.notas) h += Object.entries(V.notas).filter(([n, t]) => !(LIBRE && t.startsWith("§"))).map(([n, t]) => '<p class="ref"><sup>' + n + "</sup> " + esc(t.replace(/^§/, "")) + "</p>").join("");
   return h;
 }
 
 function bloque(b, sec, apT, apId){
+  if (LIBRE && (b.ej || b.cita || b.ref || b.priv)) return "";
   if (b.tabla) return tablaNombre(b.tabla, sec, apT, apId);
   if (b.verbo) return tablaVerbo(b.verbo, sec, apT, apId);
   if (b.txt) return '<p class="txt det">' + b.txt + "</p>";
@@ -687,7 +690,7 @@ for (const s of SECCIONES){
     const apT = (a.n && a.n !== "·" ? a.n + " " : "") + a.t.replace(/<[^>]+>/g, "");
     const ancha = a.b.some(b => b.verbo || (b.tabla && b.tabla.cols.length > 3));
     const soloTexto = !a.b.some(b => b.verbo || b.tabla || b.lista);
-    h += '<section class="ap' + (ancha ? " ancha" : "") + (soloTexto ? " det" : "") + '" id="' + a.id + '"><div class="ap-h"><span class="ap-n">' + esc(a.n || "") + '</span><h2 class="ap-t">' + a.t + "</h2></div>";
+    h += '<section class="ap' + (ancha ? " ancha" : "") + (soloTexto ? " det" : "") + '" id="' + a.id + '"><div class="ap-h"><span class="ap-n">' + esc(LIBRE ? "" : (a.n || "")) + '</span><h2 class="ap-t">' + a.t + "</h2></div>";
     if (a.mod) h += '<p class="modelos">' + a.mod + "</p>";
     h += '<div class="cuerpo">' + a.b.map(b => bloque(b, s.id, apT, a.id)).join("") + "</div></section>";
   }
@@ -748,13 +751,13 @@ function buscar(){
   for (const x of exactas.concat(prefijo)){ const k = x.forma + "|" + x.donde; if (!vistos.has(k)){ vistos.add(k); resItems.push(x); } }
   resItems = resItems.slice(0, 60);
   let h = '<div class="res-list">';
-  if (!resItems.length) h += '<div class="res-vacio">No aparece en las tablas de la gramática. <a class="lnk" href="' + VOX + encodeURIComponent(q) + '">Buscar «' + esc(q) + '» en el diccionario →</a></div>';
+  if (!resItems.length) h += '<div class="res-vacio">No aparece en las tablas de la gramática.' + (LIBRE ? "" : ' <a class="lnk" href="' + VOX + encodeURIComponent(q) + '">Buscar «' + esc(q) + '» en el diccionario →</a>') + "</div>";
   resItems.forEach((x, i) => {
     h += x.tema ? '<button class="res-item" data-i="' + i + '"><span class="f">' + esc(x.tema.t) + '</span><span class="d">Apartado · ' + esc(SECCIONES.find(s => s.id === x.tema.sec).t) + "</span></button>"
                : '<button class="res-item" data-i="' + i + '"><span class="f">' + esc(x.forma) + '</span><span class="d">' + esc(x.donde) + "</span></button>";
   });
   h += "</div>";
-  if (resItems.length) h += '<p class="ref" style="margin-top:10px"><a class="lnk" href="' + VOX + encodeURIComponent(q) + '">Buscar «' + esc(q) + '» en el diccionario →</a></p>';
+  if (resItems.length && !LIBRE) h += '<p class="ref" style="margin-top:10px"><a class="lnk" href="' + VOX + encodeURIComponent(q) + '">Buscar «' + esc(q) + '» en el diccionario →</a></p>';
   resEl.innerHTML = h; resEl.hidden = false; vista.hidden = true; resSel = -1;
 }
 function abrirRes(i){
@@ -1106,6 +1109,10 @@ const Practica = (() => {
 function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 1800); }
 
 
+if (LIBRE){
+  $("#cruceVox").remove();
+  $("#pie").innerHTML = "Morfología latina: nombres, adjetivos, adverbios y verbos, con práctica autocorregida. Las desinencias van resaltadas.";
+}
 function desdeHash(){
   const [sec, ap] = location.hash.slice(1).split("/");
   const ok = sec === "practica" || SECCIONES.some(s => s.id === sec);
