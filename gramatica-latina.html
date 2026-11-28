@@ -1,0 +1,1118 @@
+<!doctype html>
+<!-- GENERADO por scripts/gram_html.py a partir de scripts/gram_plantilla.html (estilos de scripts/vox_plantilla.html). NO EDITAR A MANO: se sobrescribe. Uso personal; no publicar. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gramática latina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f1; --surface:#ffffff; --ink:#1d1c1a; --muted:#77736b; --faint:#a8a39a;
+  --line:#e7e3da; --accent:#8c3a2b; --accent-soft:#f3e7e2; --mark:#f6e3a6; --shadow:0 1px 2px rgba(30,25,15,.04),0 8px 24px rgba(30,25,15,.06);
+  --serif:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141412; --surface:#1c1b19; --ink:#ece8df; --muted:#9c978d; --faint:#6d6961;
+    --line:#2c2a27; --accent:#e09a83; --accent-soft:#2e2320; --mark:#5b4a1c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141412; --surface:#1c1b19; --ink:#ece8df; --muted:#9c978d; --faint:#6d6961;
+  --line:#2c2a27; --accent:#e09a83; --accent-soft:#2e2320; --mark:#5b4a1c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:56px}
+.brand{font-family:var(--serif);font-size:20px;letter-spacing:.01em;white-space:nowrap;display:flex;align-items:baseline;gap:8px}
+.brand b{font-weight:600;font-style:italic;color:var(--accent)}
+.brand span{color:var(--muted);font-size:15px}
+.spacer{flex:1}
+.icon-btn{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--muted)}
+.icon-btn:hover{background:var(--accent-soft);color:var(--ink)}
+
+/* Búsqueda */
+.search{padding:6px 0 14px}
+.field{position:relative}
+.field svg.lupa{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
+#q{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:400 18px var(--sans);padding:0 92px 0 48px;outline:none;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+#q::placeholder{color:var(--faint)}
+#q::-webkit-search-cancel-button,#q::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+#q:focus{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent),var(--shadow)}
+.field .kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--bg)}
+#clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:none;width:34px;height:34px;border-radius:9px;color:var(--muted);place-items:center}
+#clear:hover{background:var(--accent-soft)}
+.has-q #clear{display:grid}.has-q .field .kbd{display:none}
+.modes{display:flex;gap:4px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.mode{font-size:13px;padding:5px 12px;border-radius:999px;color:var(--muted);border:1px solid transparent}
+.mode:hover{color:var(--ink)}
+.mode[aria-pressed="true"]{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
+.count{margin-left:auto;font-size:12.5px;color:var(--faint)}
+
+/* Inicio */
+.home{padding:28px 0 64px}
+.hero{font-family:var(--serif);font-size:clamp(30px,5vw,40px);line-height:1.15;margin:8px 0 6px;font-weight:400;letter-spacing:-.01em}
+.hero i{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 30px}
+.label{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:34px 0 12px;font-weight:500}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.abc button{font-family:var(--serif);font-size:20px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
+.abc button:hover{border-color:var(--accent);color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.ghost{background:transparent}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:13.5px;color:var(--muted)}
+.tips div{padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.tips b{color:var(--ink);font-weight:500}
+kbd{font:12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface);color:var(--ink)}
+
+/* Resultados */
+.results{padding:4px 0 80px}
+.section-h{display:flex;align-items:baseline;gap:8px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:500;margin:22px 0 6px;padding:0 4px}
+.section-h span{letter-spacing:0;text-transform:none;font-weight:400}
+.entry{border-radius:12px;transition:background .12s}
+.entry + .entry{border-top:1px solid var(--line)}
+.entry.open + .entry,.entry + .entry.open{border-top-color:transparent}
+.row{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:12px}
+.entry:hover .row,.entry.sel .row{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.entry.sel .row{box-shadow:inset 2px 0 0 var(--accent)}
+.entry.open{background:var(--surface);box-shadow:var(--shadow);margin:8px 0}
+.entry.open .row{background:transparent;box-shadow:none}
+.head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.lema{font-family:var(--serif);font-size:21px;font-weight:500;line-height:1.2}
+.lema sup{font-size:12px;color:var(--faint);margin-left:1px;font-family:var(--sans)}
+.gram{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:16.5px}
+.tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500;align-self:center}
+.snip{color:var(--muted);font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entry.open .snip{display:none}
+.body{display:none;padding:0 14px 14px}
+.entry.open .body{display:block}
+.senses{margin:4px 0 0;padding:0;list-style:none;font-family:var(--serif);font-size:18px;line-height:1.55}
+.senses li{padding:3px 0 3px 22px;position:relative}
+.senses li::before{content:attr(data-n);position:absolute;left:0;top:7px;font:500 11px var(--sans);color:var(--faint)}
+.senses i{color:var(--accent);font-style:italic}
+.senses .br{color:var(--muted)}
+.lam{font-family:var(--serif);font-size:17.5px;line-height:1.6;margin:6px 0 0}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.act{font-size:12.5px;color:var(--muted);padding:5px 10px;border-radius:8px;border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.act:hover{color:var(--ink);border-color:var(--faint)}
+.cat{font-size:11.5px;color:var(--faint);letter-spacing:.02em;align-self:center}
+.dud{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--faint);color:var(--faint);font:600 10px var(--sans);vertical-align:3px;margin-left:5px;cursor:help}
+.desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin:2px 0 10px;padding:10px 12px;border-radius:10px;background:var(--bg)}
+.desc b{color:var(--ink);font-weight:500}.desc i{font-family:var(--serif);font-size:15.5px;color:var(--ink)}
+.lnk{color:var(--accent);border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent);font:inherit;line-height:1.1}
+.lnk:hover{border-bottom-color:var(--accent)}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin:4px 0 10px}
+.tabs button{font-size:13px;color:var(--muted);padding:6px 0 9px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:500}
+.par{width:100%;border-collapse:collapse;font-family:var(--serif);font-size:17px;margin:2px 0 6px}
+.par th,.par td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line)}
+.par thead th{font:500 11px var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+.par tbody th{font:400 12.5px var(--sans);color:var(--muted);width:1%;white-space:nowrap;padding-left:0}
+.par tbody tr:last-child th,.par tbody tr:last-child td{border-bottom:0}
+.par-h{font:500 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:16px 0 6px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin:4px 0 2px;flex-wrap:wrap}
+.seg button{font-size:12.5px;padding:5px 12px;border-radius:7px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tiempos{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tiempo{border:1px solid var(--line);border-radius:10px;padding:9px 12px 8px}
+.tn{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:4px}
+.tiempo ol{list-style:none;margin:0;padding:0;font-family:var(--serif);font-size:16.5px;line-height:1.5}
+.tiempo li{display:flex;gap:8px;align-items:baseline}
+.ps{font:400 10.5px var(--sans);color:var(--faint);width:38px;flex:none}
+.nom{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:13px}
+.nom dt{color:var(--muted)}.nom dd{margin:0;font-family:var(--serif);font-size:16.5px}
+.nd{font-size:12.5px;color:var(--faint);margin:8px 0 0}
+@media (max-width:560px){.par{font-size:16px}.par th,.par td{padding:5px 6px}.cat{flex-basis:100%}}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+.empty .big{font-family:var(--serif);font-size:24px;color:var(--ink);margin-bottom:6px}
+.more{display:block;margin:14px auto 0;font-size:13px;color:var(--muted);padding:8px 14px;border-radius:999px;border:1px solid var(--line)}
+.more:hover{color:var(--ink)}
+.more[hidden]{display:none}
+.note{font-size:12px;color:var(--faint);text-align:center;padding:30px 0 40px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 14px;border-radius:10px;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:560px){
+  .brand span{display:none}
+  #q{font-size:17px;height:50px}
+  .lema{font-size:20px}
+  .senses{font-size:17px}
+  .field .kbd{display:none}
+}
+
+/* — Propio de la gramática — */
+.wrap.ancho{max-width:980px}
+.secs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px;margin-top:-2px}
+.secs::-webkit-scrollbar{display:none}
+.secs .mode{white-space:nowrap}
+.subsecs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 6px}
+.subsecs .mode{font-size:12.5px}
+.vista{padding:10px 0 70px}
+.vista h1{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.4vw,36px);line-height:1.15;margin:18px 0 4px;letter-spacing:-.01em}
+.vista h1 i{color:var(--accent)}
+.vista .sub{margin-bottom:8px}
+.ap{margin:30px 0 0;scroll-margin-top:150px}
+.ap-h{display:flex;align-items:baseline;gap:10px;margin:0 0 4px}
+.ap-n{font:500 12px var(--sans);color:var(--accent);min-width:18px}
+.ap-t{font-family:var(--serif);font-size:23px;font-weight:500;margin:0}
+.ap-t i{font-weight:400;color:var(--muted);font-size:18px}
+.modelos{font-family:var(--serif);font-size:17px;color:var(--muted);margin:2px 0 10px 28px}
+.modelos b{color:var(--ink);font-weight:500}
+.cuerpo{margin-left:28px}
+.marco{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin:6px 0 10px;-webkit-overflow-scrolling:touch}
+.pt{border-collapse:collapse;font-family:var(--serif);font-size:17px;min-width:100%}
+.pt th,.pt td{text-align:left;padding:5px 14px;white-space:nowrap}
+.pt thead th{font:500 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding-top:12px;padding-bottom:8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.pt thead th small{display:block;text-transform:none;letter-spacing:0;font:italic 400 14px var(--serif);color:var(--muted);margin-top:1px}
+.pt thead th a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--faint);text-transform:none;font:500 16px var(--serif);letter-spacing:0}
+.pt thead th a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.pt tbody th{font:400 12.5px var(--sans);color:var(--muted);position:sticky;left:0;background:var(--surface);z-index:1}
+.pt tr.g th{font:500 10.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding-top:14px;padding-bottom:3px;border-top:1px solid var(--line)}
+.pt tbody tr.g:first-child th{border-top:0}
+.pt td b{font-weight:600;color:var(--accent)}
+.pt td.it{font-style:italic}
+.pt td.hl{background:var(--mark);border-radius:4px}
+.pt td sup{font:500 10px var(--sans);color:var(--accent);cursor:help}
+.pt tr:hover td{background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.pt .vac{color:var(--faint)}
+.pt.solo td[data-c],.pt.solo th[data-c]{display:none}
+.pt.solo td.on,.pt.solo th.on{display:table-cell}
+.txt{font-family:var(--serif);font-size:18px;line-height:1.55;margin:8px 0}
+.txt i,.nota i{font-style:italic}
+.txt b,.nota b{font-weight:600}
+.nota{font-size:14px;line-height:1.6;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 14px;margin:12px 0}
+.nota b,.nota .la{color:var(--ink)}
+.la{font-family:var(--serif);font-size:1.12em}
+.ref{font-size:12.5px;color:var(--faint);margin:6px 0}
+.lista{display:grid;grid-template-columns:auto 1fr;gap:3px 18px;font-family:var(--serif);font-size:17px;margin:6px 0}
+.lista dt{color:var(--ink)}.lista dd{margin:0;color:var(--muted)}
+.lista dd i{color:var(--muted)}
+.cita{font-family:var(--serif);font-size:18px;line-height:1.6;margin:10px 0;padding:12px 16px;background:var(--bg);border-radius:10px}
+.cita .es{color:var(--muted);font-style:italic;display:block;margin-top:6px;font-size:16.5px}
+.ej{border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
+.ej-h{font:500 11px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.ej-h .act{margin-left:auto;text-transform:none;letter-spacing:0}
+.ej ol{margin:0;padding-left:22px;font-family:var(--serif);font-size:17px;line-height:1.7}
+.ej .sol{display:none;color:var(--accent);font-style:italic;margin-left:6px}
+.ej .sol::before{content:"→ ";color:var(--faint);font-style:normal}
+.ej.ver .sol{display:inline}
+.res-list{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin:12px 0 0;overflow:hidden}
+.res-item{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;padding:10px 14px;border-top:1px solid var(--line)}
+.res-item:first-child{border-top:0}
+.res-item:hover,.res-item.sel{background:var(--accent-soft)}
+.res-item .f{font-family:var(--serif);font-size:19px;min-width:30%}
+.res-item .d{font-size:13px;color:var(--muted)}
+.res-vacio{padding:18px 14px;color:var(--muted);font-size:14px}
+.cruce{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.cruce:hover{color:var(--ink);border-color:var(--faint)}
+.indice{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px}
+.indice button{text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.indice button:hover{border-color:var(--accent)}
+.indice b{display:block;font-family:var(--serif);font-size:20px;font-weight:500}
+.indice span{font-size:13px;color:var(--muted)}
+/* — Compacto y Síntesis / Completa — */
+.fila-secs{display:flex;align-items:center;gap:10px}
+.fila-secs .secs{flex:1;min-width:0}
+.vmodo{margin:0 0 10px;flex:none}
+.vmodo button{padding:4px 10px}
+.vista{padding:4px 0 50px}
+.vista h1{font-size:clamp(24px,3.6vw,30px);margin:10px 0 2px}
+.vista .sub{margin-bottom:4px;font-size:14px}
+.ap{margin:16px 0 0;scroll-margin-top:130px}
+.ap-t{font-size:20px}
+.modelos{font-size:15.5px;margin:0 0 6px 28px;line-height:1.4}
+.marco{margin:4px 0 6px;border-radius:10px}
+.pt{font-size:15.5px}
+.pt th,.pt td{padding:2px 10px;line-height:1.45}
+.pt thead th{padding-top:7px;padding-bottom:5px}
+.pt thead th small{font-size:13px}
+.pt thead th a{font-size:15px}
+.pt tr.g th{padding-top:7px;padding-bottom:1px}
+.txt{font-size:16.5px;margin:6px 0}
+.nota{font-size:13.5px;margin:6px 0;padding:2px 0 2px 12px}
+.lista{font-size:15.5px;gap:1px 16px}
+.ej{padding:9px 14px;margin:10px 0}
+.ej ol{font-size:16px;line-height:1.55}
+.subsecs{margin:2px 0 0}
+.pt.lado thead th.mod{text-align:left;border-bottom:0;padding-bottom:0}
+.pt.lado tr.np th{font:400 10.5px var(--sans);color:var(--faint);letter-spacing:.04em;text-transform:none;padding-top:0}
+.pt.lado td:nth-child(2n){border-left:1px solid var(--line)}
+.v-sint{display:none}
+.pt.sint td{white-space:normal;min-width:150px;padding:4px 10px;line-height:1.35;border-top:1px solid var(--line)}
+.pt.sint tbody th{white-space:nowrap;border-top:1px solid var(--line);padding-top:4px}
+.pt.sint td b{font-weight:500}
+body.sintesis .v-sint{display:block}
+body.sintesis .v-comp{display:none}
+body.sintesis .det{display:none}
+body.sintesis .vista .sub{display:none}
+body.sintesis .aps{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:0 22px;align-items:start}
+body.sintesis .ap{margin-top:12px}
+body.sintesis .ap.ancha{grid-column:1/-1}
+body.sintesis .modelos{display:none}
+body.sintesis .cuerpo{margin-left:0}
+body.sintesis .ap-h{margin-bottom:2px}
+body.sintesis .pt th,body.sintesis .pt td{padding:1px 9px}
+body.sintesis .seg[data-filtro]{display:none}
+@media (max-width:560px){.vmodo button{padding:4px 8px;font-size:12px}body.sintesis .aps{grid-template-columns:1fr}}
+/* — Práctica — */
+:root{--ok:#2f7a4f;--ok-soft:#e3f1e8;--ko:#b3412e;--ko-soft:#f8e4df}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ok:#7cc79a;--ok-soft:#1d2e24;--ko:#ee8f7c;--ko-soft:#36211d}}
+:root[data-theme="dark"]{--ok:#7cc79a;--ok-soft:#1d2e24;--ko:#ee8f7c;--ko-soft:#36211d}
+.secs .mode.pr{color:var(--accent)}
+.indice .pr-card{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.pr-panel{border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);padding:18px 18px 16px;margin:18px 0}
+.pr-fila{display:flex;gap:28px;flex-wrap:wrap}
+.pr-go{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.pr-o{color:var(--faint);font-size:13px}
+.pr-btn{background:var(--accent);color:var(--surface);font-weight:500;font-size:14px;padding:10px 18px;border-radius:10px}
+.pr-btn:hover{filter:brightness(1.08)}
+.pr-in{height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:14px var(--sans);outline:none;min-width:0}
+.pr-in:focus{border-color:var(--accent)}
+.pr-in.grande{height:52px;font:20px var(--serif);flex:1;background:var(--surface)}
+.pr-in.ok{border-color:var(--ok);background:var(--ok-soft)}.pr-in.ko{border-color:var(--ko);background:var(--ko-soft)}
+.pr-dom{display:grid;grid-template-columns:150px 1fr 90px;gap:12px;align-items:center;font-size:13.5px;padding:4px 0}
+.pr-bar{height:6px;border-radius:9px;background:var(--bg);overflow:hidden}.pr-bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.pr-pc{color:var(--faint);font-size:12.5px;text-align:right}
+.pr-rec{color:var(--accent);text-transform:none;letter-spacing:0}
+.pr-top{display:flex;align-items:baseline;gap:14px;font-size:13px;color:var(--muted);margin:22px 0 8px}
+.pr-top .pr-pts{margin-left:auto;font-size:15px}.pr-top .pr-pts b{font-size:22px;color:var(--ink);font-family:var(--serif)}
+.pr-racha{color:var(--accent);font-weight:500}
+.pr-prog,.pr-reloj-bar{height:4px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:6px}
+.pr-prog i,.pr-reloj-bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.pr-reloj-bar i{background:var(--faint);transition:width .1s linear;width:100%}
+.pr-q{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow);padding:26px 22px 22px;margin-top:14px;text-align:center}
+.pr-enun{font:500 11.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+.pr-lat{font-family:var(--serif);font-size:clamp(34px,6vw,46px);line-height:1.15;margin:10px 0 2px}
+.pr-lema{color:var(--muted);font:italic 16px var(--serif)}
+.pr-pista{font-family:var(--serif);font-size:23px;margin:12px 0 4px}
+.pr-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:22px;text-align:left}
+.pr-op{display:flex;gap:12px;align-items:center;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:15px;line-height:1.35;transition:border-color .12s,background .12s}
+.pr-op:hover:not(:disabled){border-color:var(--accent)}
+.pr-op kbd{flex:none}
+.pr-op.ok{border-color:var(--ok);background:var(--ok-soft)}.pr-op.ko{border-color:var(--ko);background:var(--ko-soft)}
+.pr-op:disabled{cursor:default}
+.pr-escribe{display:flex;gap:10px;margin-top:22px}
+.pr-mac{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.pr-mac .act{font-family:var(--serif);font-size:16px;padding:3px 11px}
+.pr-mac .ref{margin:0 0 0 6px}
+#pr-fb{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#pr-fb:empty{display:none}
+.pr-fb{width:100%;border-radius:12px;padding:12px 14px;font-size:14.5px;text-align:left}
+.pr-fb.ok{background:var(--ok-soft);color:var(--ok)}.pr-fb.ko{background:var(--ko-soft);color:var(--ko)}
+.pr-fb .la{font-weight:600}
+.pr-donde{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.pr-final{text-align:center;padding:30px 0 10px}
+.pr-rango{font-family:var(--serif);font-size:clamp(36px,7vw,52px);font-style:italic;color:var(--accent);line-height:1.1}
+.pr-rango-es{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.pr-stats{display:flex;justify-content:center;gap:34px;margin:26px 0 14px;flex-wrap:wrap}
+.pr-stats b{display:block;font-family:var(--serif);font-size:34px;font-weight:500}
+.pr-stats span{font-size:12.5px;color:var(--muted)}
+.pr-cod{font:600 14px var(--sans);letter-spacing:.06em;color:var(--ink)}
+@media (max-width:560px){.pr-dom{grid-template-columns:110px 1fr 70px}.pr-escribe{flex-direction:column}.pr-q{padding:20px 14px}}
+@keyframes flash{0%,40%{background:var(--mark)}100%{background:transparent}}
+.flash{animation:flash 2.4s ease-out}
+@media (max-width:560px){.cuerpo,.modelos{margin-left:0}.pt{font-size:16px}.pt th,.pt td{padding:5px 9px}.ap-t{font-size:21px}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap ancho">
+    <div class="bar">
+      <button class="brand" id="home" title="Índice"><b>Grammatica</b><span>Morfología latina</span></button>
+      <div class="spacer"></div>
+      <a class="cruce" href="vox-latin-espanol.html" title="Abrir el diccionario Vox">Diccionario ↗</a>
+      <button class="icon-btn" id="theme" title="Cambiar tema" aria-label="Cambiar tema">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+    <div class="search" style="padding-bottom:8px">
+      <div class="field">
+        <svg class="lupa" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Busca una forma (portābāmus, rēgibus…) o un tema (locativo)" aria-label="Buscar en la gramática">
+        <span class="kbd">/</span>
+        <button id="clear" aria-label="Borrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="fila-secs"><nav class="secs" id="secs" aria-label="Partes"></nav>
+      <div class="seg vmodo" id="vmodo" role="group" aria-label="Nivel de detalle"><button data-vm="sintesis" title="Solo las tablas, compactas">Síntesis</button><button data-vm="completa" title="Tablas con notas, ejemplos y ejercicios">Completa</button></div></div>
+  </div>
+</header>
+
+<main class="wrap ancho">
+  <section id="resultados" hidden></section>
+  <section class="vista" id="vista"></section>
+  <p class="note">Transcrito del original escaneado (morfología: nombres, adjetivos, adverbios, verbos regulares e irregulares). Las desinencias van resaltadas.<br>Pulsa un modelo para abrirlo en el diccionario Vox. Uso personal.</p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+// ——— Utilidades para escribir los paradigmas con poco texto ———
+// P("port", "ō ās at") → ["portō","portās","portat"]
+const P = (raiz, des) => des.split(" ").map(d => d === "–" ? "–" : raiz + d);
+const PERS = ["1.ª sg.","2.ª sg.","3.ª sg.","1.ª pl.","2.ª pl.","3.ª pl."];
+const VERBOS = [["portō","1.ª conjugación","llevo"],["doceō","2.ª conjugación","enseño"],["trahō","3.ª conjugación","arrastro, tiro de"],["audiō","4.ª conjugación","oigo"],["capiō","conjugación mixta","cojo, capturo"]];
+// Pasiva perifrástica: participio + tiempo de sum
+const PERIF = (pps, sing, plur) => pps.map(([m, pl]) => sing.map(s => m + " " + s).concat(plur.map(s => pl + " " + s)));
+const PP = [["portātus","portātī"],["doctus","doctī"],["tractus","tractī"],["audītus","audītī"],["captus","captī"]];
+// ~ delante = forma en cursiva en el original (capiō sigue aquí a la 4.ª); ^n = llamada de nota
+const tiempo = (h, cols) => ({h, filas: PERS.map((p, i) => [p].concat(cols.map(c => c[i])))});
+
+const SECCIONES = [
+{id:"nombres", t:"Nombres", h:"Los <i>nombres</i>", sub:"Las cinco declinaciones, los irregulares, el género y el locativo.", aps:[
+  {id:"n1", n:"1", t:"Primera declinación", mod:"<b>puella</b>, f. «niña»", b:[
+    {tabla:{cols:[["puella","f. «niña»"]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","puella"],["acusativo","puellam"],["genitivo","puellae"],["dativo","puellae"],["ablativo","puellā"]]},
+      {h:"Plural", filas:[["nom. y voc.","puellae"],["acusativo","puellās"],["genitivo","puellārum"],["dativo","puellīs"],["ablativo","puellīs"]]}]}}]},
+  {id:"n2", n:"2", t:"Segunda declinación", mod:"<b>servus</b>, m. «esclavo»; <b>puer</b>, m. «niño»; <b>magister</b>, m. «maestro»; <b>templum</b>, n. «templo»", b:[
+    {tabla:{cols:[["servus","m."],["puer","m."],["magister","m."],["templum","n."]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","servus (voc. serve)","puer","magister","templum"],["acusativo","servum","puerum","magistrum","templum"],["genitivo","servī","puerī","magistrī","templī"],["dativo","servō","puerō","magistrō","templō"],["ablativo","servō","puerō","magistrō","templō"]]},
+      {h:"Plural", filas:[["nom. y voc.","servī","puerī","magistrī","templa"],["acusativo","servōs","puerōs","magistrōs","templa"],["genitivo","servōrum","puerōrum","magistrōrum","templōrum"],["dativo","servīs","puerīs","magistrīs","templīs"],["ablativo","servīs","puerīs","magistrīs","templīs"]]}]}},
+    {nota:"Algunos nombres de la 2.ª cuyo nominativo acaba en <i>-er</i> (p. ej. <span class='la'>gener</span>) se declinan como <i>puer</i>; otros (p. ej. <span class='la'>ager</span>), como <i>magister</i>."},
+    {nota:"Los nombres de la 2.ª en <i>-ius</i> (p. ej. <span class='la'>fīlius</span>) no tienen terminación en el vocativo: <span class='la'>fīlī</span>."},
+    {nota:"Los nombres en <i>-ius</i> o <i>-ium</i> (<span class='la'>fīlius, cōnsilium</span>) tienen a veces el genitivo en <i>-ī</i> en lugar de <i>-iī</i>: <span class='la'>fīlī</span> por <span class='la'>fīliī</span>, <span class='la'>cōnsilī</span> por <span class='la'>cōnsiliī</span>."},
+    {txt:"<b>deus</b>, m. «dios», y <b>vir</b>, m. «hombre», se declinan así:"},
+    {tabla:{cols:[["deus","m. «dios»"],["vir","m. «hombre»"]], des:false, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","deus","vir"],["acusativo","deum","virum"],["genitivo","deī","virī"],["dativo","deō","virō"],["ablativo","deō","virō"]]},
+      {h:"Plural", filas:[["nom. y voc.","deī / dī","virī"],["acusativo","deōs","virōs"],["genitivo","deōrum / deum","virōrum / virum"],["dativo","deīs / dīs","virīs"],["ablativo","deīs / dīs","virīs"]]}]}}]},
+  {id:"n3", n:"3", t:"Tercera declinación", mod:"<b>mercātor</b>, m. «mercader»; <b>leō</b>, m. «león»; <b>cīvis</b>, m. «ciudadano»; <b>rēx</b>, m. «rey»; <b>urbs</b>, f. «ciudad»; <b>nōmen</b>, n. «nombre»; <b>tempus</b>, n. «tiempo»; <b>mare</b>, n. «mar»", b:[
+    {tabla:{cols:[["mercātor","m."],["leō","m."],["cīvis","m."],["rēx","m."],["urbs","f."],["nōmen","n."],["tempus","n."],["mare","n."]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","mercātor","leō","cīvis","rēx","urbs","nōmen","tempus","mare"],["acusativo","mercātōrem","leōnem","cīvem","rēgem","urbem","nōmen","tempus","mare"],["genitivo","mercātōris","leōnis","cīvis","rēgis","urbis","nōminis","temporis","maris"],["dativo","mercātōrī","leōnī","cīvī","rēgī","urbī","nōminī","temporī","marī"],["ablativo","mercātōre","leōne","cīve","rēge","urbe","nōmine","tempore","marī"]]},
+      {h:"Plural", filas:[["nom. y voc.","mercātōrēs","leōnēs","cīvēs","rēgēs","urbēs","nōmina","tempora","maria"],["acusativo","mercātōrēs","leōnēs","cīvēs","rēgēs","urbēs","nōmina","tempora","maria"],["genitivo","mercātōrum","leōnum","cīvium","rēgum","urbium","nōminum","temporum","marium"],["dativo","mercātōribus","leōnibus","cīvibus","rēgibus","urbibus","nōminibus","temporibus","maribus"],["ablativo","mercātōribus","leōnibus","cīvibus","rēgibus","urbibus","nōminibus","temporibus","maribus"]]}]}},
+    {txt:"Los nombres de la 3.ª forman el genitivo plural así:"},
+    {nota:"<b>(i)</b> Si el genitivo singular tiene una sílaba más que el nominativo (<span class='la'>leō</span>, gen. <span class='la'>leōnis</span>), el genitivo plural acaba en <i>-um</i> (<span class='la'>leōnum</span>). <b>Excepción:</b> los de nominativo monosílabo con dos consonantes delante de la <i>-is</i> del genitivo (<span class='la'>mōns</span>, gen. <span class='la'>montis</span>) hacen <i>-ium</i> (<span class='la'>montium</span>)."},
+    {nota:"<b>(ii)</b> Si nominativo y genitivo singular tienen las mismas sílabas (<span class='la'>cīvis</span>, gen. <span class='la'>cīvis</span>), el genitivo plural acaba en <i>-ium</i> (<span class='la'>cīvium</span>). <b>Excepciones:</b> <span class='la'>pater, māter, frāter, senex, iuvenis</span> y <span class='la'>canis</span> hacen <i>-um</i> (<span class='la'>patrum</span>)."}]},
+  {id:"n4", n:"4", t:"Cuarta declinación", mod:"<b>manus</b>, f. «mano», y <b>genū</b>, n. «rodilla»", b:[
+    {tabla:{cols:[["manus","f. «mano»"],["genū","n. «rodilla»"]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","manus","genū"],["acusativo","manum","genū"],["genitivo","manūs","genūs"],["dativo","manuī","genū"],["ablativo","manū","genū"]]},
+      {h:"Plural", filas:[["nom. y voc.","manūs","genua"],["acusativo","manūs","genua"],["genitivo","manuum","genuum"],["dativo","manibus","genibus"],["ablativo","manibus","genibus"]]}]}},
+    {txt:"El nombre irregular <b>domus</b>, f. «casa», se declina así:"},
+    {tabla:{cols:[["domus","f. «casa»"]], des:false, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","domus"],["acusativo","domum"],["genitivo","domūs"],["dativo","domuī"],["ablativo","domō"]]},
+      {h:"Plural", filas:[["nom. y voc.","domūs"],["acusativo","domūs / domōs"],["genitivo","domuum / domōrum"],["dativo","domibus"],["ablativo","domibus"]]}]}}]},
+  {id:"n5", n:"5", t:"Quinta declinación", mod:"<b>diēs</b>, m. «día»", b:[
+    {tabla:{cols:[["diēs","m. «día»"]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","diēs"],["acusativo","diem"],["genitivo","diēī"],["dativo","diēī"],["ablativo","diē"]]},
+      {h:"Plural", filas:[["nom. y voc.","diēs"],["acusativo","diēs"],["genitivo","diērum"],["dativo","diēbus"],["ablativo","diēbus"]]}]}},
+    {ref:"Sobre el uso de los casos, véase 14.1–6."},
+    {ej:{t:"Pon en latín las palabras en cursiva (apartados 1–5)", items:[
+      ["No conocemos <i>la ciudad</i>.","urbem"],["El gobernador proporcionó un barco <i>a los mercaderes</i>.","mercātōribus"],["La madre <i>de la muchacha</i> vivía cerca.","puellae"],["El visitante admiraba <i>los templos</i>.","templa"],["<i>Esclavo</i>, ven para acá.","serve"],["<i>Los leones</i> estaban echados debajo de un árbol.","leōnēs"]]}}]},
+  {id:"genero", n:"·", t:"El género", b:[
+    {txt:"El género de un nombre suele depender de:"},
+    {lista:[["a) su significado","animales machos → masculinos; animales hembras → femeninos; cosas → masculinos, femeninos o neutros"],
+      ["b) su declinación","la mayoría de la 1.ª y 5.ª → femeninos; la mayoría de la 2.ª y 4.ª en <i>-us</i> → masculinos; todos los de la 2.ª en <i>-um</i> y de la 4.ª en <i>-ū</i> → neutros"],
+      ["c) la terminación del nominativo","la mayoría de la 3.ª en <i>-or</i> → masculinos; muchos de la 3.ª en <i>-is</i> → femeninos"]]},
+    {nota:"La terminación del nominativo singular es solo un indicio del género, no una regla infalible."}]},
+  {id:"locativo", n:"·", t:"El locativo", b:[
+    {txt:"Los nombres de ciudades y de islas pequeñas tienen un séptimo caso, el <b>locativo</b>:"},
+    {tabla:{cols:[["nominativo",""],["locativo",""]], plano:true, des:false, grupos:[
+      {h:"1.ª declinación", filas:[["singular","Rōma («Roma»)","Rōmae («en Roma»)"],["plural","Athēnae («Atenas»)","Athēnīs («en Atenas»)"]]},
+      {h:"2.ª declinación", filas:[["singular","Eboracum («York»)","Eboracī («en York»)"],["plural","Philippī («Filipos»)","Philippīs («en Filipos»)"]]},
+      {h:"3.ª declinación", filas:[["singular","Neapolis («Nápoles»)","Neapolī / Neapole («en Nápoles»)"],["plural","Gādēs («Cádiz»)","Gādibus («en Cádiz»)"]]}]}},
+    {txt:"También tienen locativo <i>domus</i>, <i>humus</i> y <i>rūs</i>: <b class='la'>domī</b> «en casa», <b class='la'>humī</b> «en tierra, en el suelo», <b class='la'>rūrī</b> «en el campo»."},
+    {ref:"Ejemplos de uso del locativo: véase 15.2d(iii)."}]}
+]},
+{id:"adjetivos", t:"Adjetivos", h:"Los <i>adjetivos</i>", sub:"Primera clase (1.ª y 2.ª declinación) y segunda clase (3.ª declinación).", aps:[
+  {id:"a1", n:"1", t:"Primera clase <i>(1.ª y 2.ª declinación)</i>", mod:"<b>bonus</b> «bueno»; <b>pulcher</b> «hermoso»; <b>miser</b> «desgraciado»", b:[
+    {tabla:{cols:[["bonus","masc."],["bona","fem."],["bonum","neutro"],["pulcher","masc."],["pulchra","fem."],["pulchrum","neutro"],["miser","masc."],["misera","fem."],["miserum","neutro"]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","bonus (voc. bone)","bona","bonum","pulcher","pulchra","pulchrum","miser","misera","miserum"],["acusativo","bonum","bonam","bonum","pulchrum","pulchram","pulchrum","miserum","miseram","miserum"],["genitivo","bonī","bonae","bonī","pulchrī","pulchrae","pulchrī","miserī","miserae","miserī"],["dativo","bonō","bonae","bonō","pulchrō","pulchrae","pulchrō","miserō","miserae","miserō"],["ablativo","bonō","bonā","bonō","pulchrō","pulchrā","pulchrō","miserō","miserā","miserō"]]},
+      {h:"Plural", filas:[["nom. y voc.","bonī","bonae","bona","pulchrī","pulchrae","pulchra","miserī","miserae","misera"],["acusativo","bonōs","bonās","bona","pulchrōs","pulchrās","pulchra","miserōs","miserās","misera"],["genitivo","bonōrum","bonārum","bonōrum","pulchrōrum","pulchrārum","pulchrōrum","miserōrum","miserārum","miserōrum"],["dativo","bonīs","bonīs","bonīs","pulchrīs","pulchrīs","pulchrīs","miserīs","miserīs","miserīs"],["ablativo","bonīs","bonīs","bonīs","pulchrīs","pulchrīs","pulchrīs","miserīs","miserīs","miserīs"]]}]}},
+    {nota:"<i>pulcher</i> pierde la <i>e</i> en el resto de la declinación (<span class='la'>pulchr-</span>); <i>miser</i> la conserva (<span class='la'>miser-</span>)."}]},
+  {id:"a2", n:"2", t:"Segunda clase <i>(3.ª declinación)</i>", mod:"<b>ācer</b> «agudo, penetrante»; <b>fortis</b> «valiente»; <b>fēlīx</b> «dichoso»; <b>ingēns</b> «enorme»; <b>vetus</b> «viejo»", b:[
+    {txt:"De tres terminaciones (<i>ācer</i>), de dos (<i>fortis</i>) y de una (<i>fēlīx</i>):"},
+    {tabla:{cols:[["ācer","masc."],["ācris","fem."],["ācre","neutro"],["fortis","masc. y fem."],["forte","neutro"],["fēlīx","masc. y fem."],["fēlīx ","neutro"]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","ācer","ācris","ācre","fortis","forte","fēlīx","fēlīx"],["acusativo","ācrem","ācrem","ācre","fortem","forte","fēlīcem","fēlīx"],["genitivo","ācris","ācris","ācris","fortis","fortis","fēlīcis","fēlīcis"],["dativo","ācrī","ācrī","ācrī","fortī","fortī","fēlīcī","fēlīcī"],["ablativo","ācrī","ācrī","ācrī","fortī","fortī","fēlīcī","fēlīcī"]]},
+      {h:"Plural", filas:[["nom. y voc.","ācrēs","ācrēs","ācria","fortēs","fortia","fēlīcēs","fēlīcia"],["acusativo","ācrēs","ācrēs","ācria","fortēs","fortia","fēlīcēs","fēlīcia"],["genitivo","ācrium","ācrium","ācrium","fortium","fortium","fēlīcium","fēlīcium"],["dativo","ācribus","ācribus","ācribus","fortibus","fortibus","fēlīcibus","fēlīcibus"],["ablativo","ācribus","ācribus","ācribus","fortibus","fortibus","fēlīcibus","fēlīcibus"]]}]}},
+    {txt:"<i>ingēns</i> sigue a <i>fēlīx</i>; <i>vetus</i> es de tema en consonante:"},
+    {tabla:{cols:[["ingēns","masc. y fem."],["ingēns ","n."],["vetus","masc. y fem."],["vetus ","n."]], des:true, grupos:[
+      {h:"Singular", filas:[["nom. y voc.","ingēns","ingēns","vetus","vetus"],["acusativo","ingentem","ingēns","veterem","vetus"],["genitivo","ingentis","ingentis","veteris","veteris"],["dativo","ingentī","ingentī","veterī","veterī"],["ablativo","ingentī","ingentī","vetere","vetere"]]},
+      {h:"Plural", filas:[["nom. y voc.","ingentēs","ingentia","veterēs","vetera"],["acusativo","ingentēs","ingentia","veterēs","vetera"],["genitivo","ingentium","ingentium","veterum","veterum"],["dativo","ingentibus","ingentibus","veteribus","veteribus"],["ablativo","ingentibus","ingentibus","veteribus","veteribus"]]}]}},
+    {nota:"Pocos adjetivos se declinan como <i>vetus</i> (p. ej. <span class='la'>dīves, pauper</span>): ablativo singular en <i>-e</i> (<span class='la'>dīvite, paupere</span>) y genitivo plural en <i>-um</i> (<span class='la'>dīvitum, pauperum</span>)."},
+    {ref:"Concordancia entre adjetivo y nombre: 17.2. Uso atributivo y predicativo, y orden de nombres y adjetivos: 29.1–7."},
+    {ej:{t:"Di en latín las frases en cursiva (apartados 1.1–5 y 2.1–2)", items:[
+      ["Le di una recompensa <i>al valiente ciudadano</i>.","fortī cīvī"],["Los visitantes contemplaban <i>los hermosos templos</i>.","pulchra templa"],["<i>Los desdichados mercaderes</i> regresaron a casa.","miserī mercātōrēs"],["Escuchamos las palabras <i>del afortunado muchacho</i>.","fēlīcis puerī"],["Fueron alarmados <i>por un grito enorme</i> (<i>clāmor</i> se declina como <i>mercātor</i>).","clāmōre ingentī"],["Las hazañas <i>de los buenos reyes</i> no se olvidan nunca.","bonōrum rēgum"]]}}]},
+  {id:"a3", n:"7", t:"Adjetivos sustantivados", b:[
+    {txt:"Cuando no acompañan a ningún nombre, los adjetivos funcionan como sustantivos:"},
+    {lista:[["bonus","«el bueno», «el hombre bueno»"],["multae","«muchas mujeres»"],["omnia","«todas las cosas», «todo»"],["nostrī","«los nuestros»"],["vēra","«las cosas verdaderas», «la verdad»"]]}]}
+]},
+{id:"adverbios", t:"Adverbios", h:"Los <i>adverbios</i>", sub:"Formación de los adverbios derivados de adjetivos.", aps:[
+  {id:"adv", n:"3", t:"Adverbios derivados de adjetivos", b:[
+    {tabla:{cols:[["adjetivo",""],["genitivo",""],["adverbio",""]], plano:true, des:false, grupos:[
+      {h:"1.ª y 2.ª declinación: -ē", filas:[["ancho","lātus","lātī","lātē (anchamente)"],["bello","pulcher","pulchrī","pulchrē (bellamente)"]]},
+      {h:"3.ª declinación: -iter / -ter", filas:[["valiente","fortis","fortis","fortiter (valientemente)"],["feliz","fēlīx","fēlīcis","fēlīciter (felizmente)"],["sagaz","prūdēns","prūdentis","prūdenter (sagazmente)"]]}]}},
+    {nota:"Se parte del tema del genitivo: los de la 1.ª y 2.ª añaden <i>-ē</i>; los de la 3.ª, <i>-iter</i>, y los temas en <i>-nt-</i>, solo <i>-er</i>."}]}
+]},
+{id:"verbos", t:"Verbos", h:"Los <i>verbos</i> regulares", sub:"Las cuatro conjugaciones y la mixta, en indicativo y subjuntivo, activa y pasiva.", sub2:[["v-ia","Indicativo activo"],["v-ip","Indicativo pasivo"],["v-sa","Subjuntivo activo"],["v-sp","Subjuntivo pasivo"]], aps:[
+  {id:"v-ia", n:"7b", t:"Indicativo activo", mod:"<b>portō</b> «llevo» · <b>doceō</b> «enseño» · <b>trahō</b> «arrastro, tiro de» · <b>audiō</b> «oigo» · <b>capiō</b> «cojo, capturo»", b:[
+    {verbo:{des:true, tiempos:[
+      tiempo("Presente", [P("port","ō ās at āmus ātis ant"), P("doc","eō ēs et ēmus ētis ent"), ["trahō","trahis","trahit","trahimus","trahitis^1","trahunt"], P("aud","iō īs it īmus ītis iunt"), ["~capiō","capis","capit","capimus","capitis","~capiunt"]]),
+      tiempo("Futuro imperfecto", [P("port","ābō ābis ābit ābimus ābitis ābunt"), P("doc","ēbō ēbis ēbit ēbimus ēbitis ēbunt"), P("trah","am ēs et ēmus ētis ent"), P("aud","iam iēs iet iēmus iētis ient"), P("~cap","iam iēs iet iēmus iētis ient")]),
+      tiempo("Pretérito imperfecto", [P("port","ābam ābās ābat ābāmus ābātis ābant"), P("doc","ēbam ēbās ēbat ēbāmus ēbātis ēbant"), P("trah","ēbam ēbās ēbat ēbāmus ēbātis ēbant"), P("aud","iēbam iēbās iēbat iēbāmus iēbātis iēbant"), P("~cap","iēbam iēbās iēbat iēbāmus iēbātis iēbant")]),
+      tiempo("Pretérito perfecto", [P("portāv","ī istī it imus istis ērunt"), P("docu","ī istī it imus istis ērunt"), P("trāx","ī istī it imus istis ērunt"), P("audīv","ī istī it imus istis ērunt"), P("cēp","ī istī it imus istis ērunt")]),
+      tiempo("Futuro perfecto", [P("portāv","erō eris erit erimus eritis erint"), P("docu","erō eris erit erimus eritis erint"), P("trāx","erō eris erit erimus eritis erint"), P("audīv","erō eris erit erimus eritis erint"), P("cēp","erō eris erit erimus eritis erint")]),
+      tiempo("Pretérito pluscuamperfecto", [P("portāv","eram erās erat erāmus erātis erant"), P("docu","eram erās erat erāmus erātis erant"), P("trāx","eram erās erat erāmus erātis erant"), P("audīv","eram erās erat erāmus erātis erant"), P("cēp","eram erās erat erāmus erātis erant")])],
+      notas:{1:"En el original, «trahimus»: errata por trahitis."}}},
+    {nota:"<b>capiō</b> pertenece a un grupo de verbos que se conjugan en unas formas como la 3.ª (p. ej. <i>trahō</i>) y en otras —las que van en cursiva— como la 4.ª (p. ej. <i>audiō</i>)."},
+    {txt:"Los romanos usaban el <b>presente histórico</b> para contar con viveza sucesos pasados:"},
+    {cita:["fūr per fenestram intrāvit. circumspexit; sed omnia tacita erant. subitō sonitum <b>audit</b>; ē tablīnō canis sē <b>praecipitat</b>. fūr effugere <b>cōnātur</b>; <b>lātrat</b> canis; <b>irrumpunt</b> servī et fūrem <b>comprehendunt</b>.","Entró un ladrón por la ventana. Miró a su alrededor; pero todo estaba en silencio. De repente escucha un ruido; un perro sale de repente del estudio. El ladrón intenta escapar; el perro ladra; los esclavos acuden a toda prisa y detienen al ladrón."]},
+    {nota:"La 3.ª persona del plural del perfecto termina a veces en <i>-ēre</i> en lugar de <i>-ērunt</i>: <span class='la'>portāvēre</span> = <span class='la'>portāvērunt</span> «llevaron / han llevado»; <span class='la'>trāxēre</span> = <span class='la'>trāxērunt</span>. Otros ejemplos: <span class='la'>audīvēre, salūtāvēre, discessēre, monuēre</span>. Es frecuente en poesía."},
+    {nota:"Los verbos de la 1.ª suprimen a veces en estos tiempos la <i>-v-</i> y la vocal que la sigue: <span class='la'>portāstī</span> = <span class='la'>portāvistī</span> «llevaste / has llevado»; <span class='la'>laudārat</span> = <span class='la'>laudāverat</span> «(él) había alabado». Los de la 4.ª omiten a veces la <i>-v-</i>: <span class='la'>audiī</span> = <span class='la'>audīvī</span> «oí / he oído»."},
+    {nota:"El <b>futuro perfecto</b> en proposiciones subordinadas se traduce al español por el presente de indicativo o de subjuntivo (o incluso por el pretérito perfecto de subjuntivo)."}]},
+  {id:"v-ip", n:"7c", t:"Indicativo pasivo", b:[
+    {verbo:{des:true, tiempos:[
+      tiempo("Presente", [P("port","or āris ātur āmur āminī antur"), P("doc","eor ēris ētur ēmur ēminī entur"), ["trahor","traheris^2","trahitur","trahimur","trahiminī","trahuntur"], P("aud","ior īris ītur īmur īminī iuntur"), ["~capior","caperis","capitur","capimur","capiminī","~capiuntur"]]),
+      tiempo("Futuro imperfecto", [P("port","ābor āberis ābitur ābimur ābiminī ābuntur"), P("doc","ēbor ēberis ēbitur ēbimur ēbiminī ēbuntur"), ["trahar","trahēris^2","trahētur","trahēmur","trahēminī","trahentur"], P("aud","iar iēris iētur iēmur iēminī ientur"), P("~cap","iar iēris iētur iēmur iēminī ientur")]),
+      tiempo("Pretérito imperfecto", [P("port","ābar ābāris ābātur ābāmur ābāminī ābantur"), P("doc","ēbar ēbāris ēbātur ēbāmur ēbāminī ēbantur"), P("trah","ēbar ēbāris ēbātur ēbāmur ēbāminī ēbantur"), P("aud","iēbar iēbāris iēbātur iēbāmur iēbāminī iēbantur"), P("~cap","iēbar iēbāris iēbātur iēbāmur iēbāminī iēbantur")])],
+      notas:{2:"Distinga traheris (presente) de trahēris (futuro): solo cambia la cantidad de la e."}}},
+    {nota:"La 2.ª persona del singular del futuro imperfecto y del pretérito imperfecto pasivos termina a veces en <i>-re</i> en lugar de <i>-ris</i>: <span class='la'>docēbere</span> = <span class='la'>docēberis</span> «serás enseñado»; <span class='la'>audiēre</span> = <span class='la'>audiēris</span> «serás oído»; <span class='la'>trahēbāre</span> = <span class='la'>trahēbāris</span> «eras arrastrado»."},
+    {txt:"Los tiempos de perfecto se forman con el <b>participio perfecto</b> y el verbo <i>sum</i>:"},
+    {verbo:{des:false, tiempos:[
+      tiempo("Pretérito perfecto", PERIF(PP, ["sum","es","est"], ["sumus","estis","sunt"])),
+      tiempo("Futuro perfecto", PERIF(PP, ["erō","eris","erit"], ["erimus","eritis","erunt"])),
+      tiempo("Pretérito pluscuamperfecto", PERIF(PP, ["eram","erās","erat"], ["erāmus","erātis","erant"]))]}},
+    {txt:"El participio concuerda en género y número con el sujeto:"},
+    {lista:[["audītus est","Él fue / ha sido oído."],["audīta est","Ella fue / ha sido oída."],["audītī sunt","Ellos fueron / han sido oídos."],["audītae sunt","Ellas fueron / han sido oídas."]]},
+    {ej:{t:"Traduce (con ayuda de 7b y 7c)", items:[
+      ["audīveram","yo había oído"],["portābāmus","llevábamos"],["docēs","enseñas"],["docēbunt","enseñarán"],["trāxit","arrastró / ha arrastrado"],["capiētis","cogeréis"],["trahor","soy arrastrado"],["portātī sunt","fueron / han sido llevados"],["audiēbāminī","erais oídos"],["captī erāmus","habíamos sido capturados"]]}}]},
+  {id:"v-sa", n:"7d", t:"Subjuntivo activo", b:[
+    {verbo:{des:true, tiempos:[
+      tiempo("Presente", [P("port","em ēs et ēmus ētis ent"), P("doc","eam eās eat eāmus eātis eant"), P("trah","am ās at āmus ātis ant"), P("aud","iam iās iat iāmus iātis iant"), P("~cap","iam iās iat iāmus iātis iant")]),
+      tiempo("Pretérito imperfecto", [P("port","ārem ārēs āret ārēmus ārētis ārent"), P("doc","ērem ērēs ēret ērēmus ērētis ērent"), P("trah","erem erēs eret erēmus erētis erent"), P("aud","īrem īrēs īret īrēmus īrētis īrent"), P("cap","erem erēs eret erēmus erētis erent")]),
+      tiempo("Pretérito perfecto", [P("portāv","erim erīs erit erīmus erītis erint"), P("docu","erim erīs erit erīmus erītis erint"), P("trāx","erim erīs erit erīmus erītis erint"), P("audīv","erim erīs erit erīmus erītis erint"), P("cēp","erim erīs erit erīmus erītis erint")]),
+      tiempo("Pretérito pluscuamperfecto", [P("portāv","issem issēs isset issēmus issētis issent"), P("docu","issem issēs isset issēmus issētis issent"), P("trāx","issem issēs isset issēmus issētis issent"), P("audīv","issem issēs isset issēmus issētis issent"), P("cēp","issem issēs isset issēmus issētis issent")])]}},
+    {ref:"Ejemplos de los usos del subjuntivo: 33.1–2."},
+    {nota:"Hay muchas formas de traducir los tiempos del subjuntivo: depende del tipo de oración o proposición. Conviene observar cómo se traduce en cada caso."},
+    {txt:"El subjuntivo no tiene futuro imperfecto ni futuro perfecto. En su lugar se usa el <b>participio futuro</b> con el presente o el imperfecto de subjuntivo de <i>sum</i>:"},
+    {cita:["nesciunt quandō amīcus tuus <b>adventūrus sit</b>.","No saben cuándo va a llegar tu amigo."]},
+    {cita:["puerī in animō volvēbant num Imperātor sē <b>pūnītūrus esset</b>.","Los niños reflexionaban sobre si el emperador iba a castigarlos. O bien: … si el emperador los castigaría."]},
+    {nota:"Algunos verbos abrevian (véase 7b) las formas del pretérito perfecto y pluscuamperfecto de subjuntivo: <span class='la'>portāssem</span> = <span class='la'>portāvissem</span>; <span class='la'>audierit</span> = <span class='la'>audīverit</span>."}]},
+  {id:"v-sp", n:"7e", t:"Subjuntivo pasivo", b:[
+    {verbo:{des:true, tiempos:[
+      tiempo("Presente", [P("port","er ēris ētur ēmur ēminī entur"), P("doc","ear eāris eātur eāmur eāminī eantur"), P("trah","ar āris ātur āmur āminī antur"), P("aud","iar iāris iātur iāmur iāminī iantur"), P("~cap","iar iāris iātur iāmur iāminī iantur")]),
+      tiempo("Pretérito imperfecto", [P("port","ārer ārēris ārētur ārēmur ārēminī ārentur"), P("doc","ērer ērēris ērētur ērēmur ērēminī ērentur"), P("trah","erer erēris erētur erēmur erēminī erentur"), P("aud","īrer īrēris īrētur īrēmur īrēminī īrentur"), P("cap","erer erēris erētur erēmur erēminī erentur")])]}},
+    {verbo:{des:false, tiempos:[
+      tiempo("Pretérito perfecto", PERIF(PP, ["sim","sīs","sit"], ["sīmus","sītis","sint"])),
+      tiempo("Pretérito pluscuamperfecto", PERIF(PP, ["essem","essēs","esset"], ["essēmus","essētis","essent"]))]}},
+    {nota:"La 2.ª persona del singular del presente y del imperfecto de subjuntivo pasivo termina a veces en <i>-re</i> en lugar de <i>-ris</i>."}]}
+]},
+{id:"irregulares", t:"Irregulares", h:"Verbos <i>irregulares</i>", sub:"sum, possum, eō, volō, ferō y fīō.", sub2:[["i-ind","Indicativo"],["i-sub","Subjuntivo"]], aps:[
+  {id:"i-ind", n:"9.1", t:"Indicativo", mod:"<b>sum</b> «soy» · <b>possum</b> «puedo» · <b>eō</b> «voy» · <b>volō</b> «quiero» · <b>ferō</b> «llevo» · <b>fīō</b> «soy hecho, me convierto en»", b:[
+    {verbo:{irr:true, des:false, tiempos:[
+      tiempo("Presente", [["sum","es","est","sumus","estis","sunt"],["possum","potes","potest","possumus","potestis","possunt"],["eō","īs","it","īmus","ītis","eunt"],["volō","vīs","vult","volumus","vultis","volunt"],["ferō","fers","fert","ferimus","fertis","ferunt"],["fīō","fīs","fit","–","–","fīunt"]]),
+      tiempo("Futuro imperfecto", [P("er","ō is it imus itis unt"),P("poter","ō is it imus itis unt"),P("īb","ō is it imus itis unt"),P("vol","am ēs et ēmus ētis ent"),P("fer","am ēs et ēmus ētis ent"),P("fī","am ēs et ēmus ētis ent")]),
+      tiempo("Pretérito imperfecto", [P("er","am ās at āmus ātis ant"),P("poter","am ās at āmus ātis ant"),P("īb","am ās at āmus ātis ant"),P("volēb","am ās at āmus ātis ant"),P("ferēb","am ās at āmus ātis ant"),P("fīēb","am ās at āmus ātis ant")]),
+      tiempo("Pretérito perfecto", [P("fu","ī istī it imus istis ērunt"),P("potu","ī istī it imus istis ērunt"),P("i","ī^2 istī it imus istis ērunt"),P("volu","ī istī it imus istis ērunt"),P("tul","ī istī it imus istis ērunt"),["factus sum^3","factus es","factus est","factī sumus","factī estis","factī sunt"]]),
+      tiempo("Futuro perfecto", [P("fu","erō eris erit erimus eritis erint"),P("potu","erō eris erit erimus eritis erint"),P("i","erō eris erit erimus eritis erint"),P("volu","erō eris erit erimus eritis erint"),P("tul","erō eris erit erimus eritis erint"),["factus erō","factus eris","factus erit","factī erimus","factī eritis","factī erunt"]]),
+      tiempo("Pretérito pluscuamperfecto", [P("fu","eram erās erat erāmus erātis erant"),P("potu","eram erās erat erāmus erātis erant"),P("i","eram erās erat erāmus erātis erant"),P("volu","eram erās erat erāmus erātis erant"),P("tul","eram erās erat erāmus erātis erant"),["factus eram","factus erās","factus erat","factī erāmus","factī erātis","factī erant"]])],
+      notas:{2:"A veces con -v-: īvī, īvistī…; īverō…; īveram…", 3:"Los tiempos de perfecto de fīō son los de la pasiva de faciō (factus sum…). En el original van con asteriscos y la nota está cortada en el escaneo; se completa aquí."}}},
+    {nota:"Desde el perfecto, el original da solo las dos primeras personas («etc.»): las demás siguen las desinencias regulares del perfecto."}]},
+  {id:"i-sub", n:"9.2", t:"Subjuntivo", b:[
+    {verbo:{irr:true, des:false, tiempos:[
+      tiempo("Presente", [P("s","im īs it īmus ītis int"),P("poss","im īs it īmus ītis int"),P("e","am ās at āmus ātis ant"),P("vel","im īs it īmus ītis int"),P("fer","am ās at āmus ātis ant"),P("fī","am ās at āmus ātis ant")]),
+      tiempo("Pretérito imperfecto", [["essem^1","essēs","esset","essēmus","essētis","essent"],P("poss","em ēs et ēmus ētis ent"),P("īr","em ēs et ēmus ētis ent"),P("vell","em ēs et ēmus ētis ent"),P("ferr","em ēs et ēmus ētis ent"),P("fier","em ēs et ēmus ētis ent")]),
+      tiempo("Pretérito perfecto", [P("fu","erim erīs erit erīmus erītis erint"),P("potu","erim erīs erit erīmus erītis erint"),P("i","erim^2 erīs erit erīmus erītis erint"),P("volu","erim erīs erit erīmus erītis erint"),P("tul","erim erīs erit erīmus erītis erint"),["factus sim","factus sīs","factus sit","factī sīmus","factī sītis","factī sint"]]),
+      tiempo("Pretérito pluscuamperfecto", [P("fu","issem issēs isset issēmus issētis issent"),P("potu","issem issēs isset issēmus issētis issent"),P("i","issem^2 issēs isset issēmus issētis issent"),P("volu","issem issēs isset issēmus issētis issent"),P("tul","issem issēs isset issēmus issētis issent"),["factus essem","factus essēs","factus esset","factī essēmus","factī essētis","factī essent"]])],
+      notas:{1:"A veces forem, forēs… etc.", 2:"A veces īverim, īverīs…; īvissem, īvissēs… etc."}}}]}
+]}
+];
+const IRR = [["sum","soy"],["possum","puedo"],["eō","voy"],["volō","quiero"],["ferō","llevo"],["fīō","soy hecho"]];
+
+// ——— Render ———
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plano = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/j/g, "i").replace(/v/g, "u");
+const VOX = "vox-latin-espanol.html#q=";
+const linkVox = (w) => '<a href="' + VOX + encodeURIComponent(plano(w.trim()).replace(/[^a-z]/g, "")) + '" title="Abrir «' + esc(w.trim()) + '» en el diccionario">' + esc(w.trim()) + "</a>";
+const INDICE = [];  // {forma, plano, donde, sec, ap, celda}
+
+function limpia(c){ return String(c).replace(/^~/, "").replace(/\^\d+$/, ""); }
+// Raíz común de una columna (sin el nominativo) → la desinencia se resalta
+function raizComun(formas){
+  const f = formas.filter(x => x && x !== "–" && !/\s|\//.test(x));
+  if (f.length < 2) return "";
+  let r = f[0];
+  for (const x of f) while (r && !x.startsWith(r)) r = r.slice(0, -1);
+  return r;
+}
+function celda(valor, raiz, nota, ctx){
+  if (valor == null) return '<td class="vac">—</td>';
+  const it = String(valor).startsWith("~");
+  const m = String(valor).match(/\^(\d+)$/);
+  const v = limpia(valor);
+  let html;
+  if (v === "–") html = '<span class="vac">–</span>';
+  else if (raiz && v.startsWith(raiz) && v.length > raiz.length && !/\s/.test(v)) html = esc(raiz) + "<b>" + esc(v.slice(raiz.length)) + "</b>";
+  else html = esc(v);
+  if (m && nota && nota[m[1]]) html += '<sup title="' + esc(nota[m[1]]) + '">' + m[1] + "</sup>";
+  const id = "c" + (INDICE.length);
+  if (v !== "–") v.split(/\s*\/\s*/).filter(Boolean).forEach(f => { f = f.replace(/\s*\(.*$/, ""); if (f) INDICE.push({forma:f, p:plano(f), donde:ctx(), sec:ctx.sec, celda:id, meta:Object.assign({}, ctx.meta || {})}); });
+  return '<td id="' + id + '"' + (it ? ' class="it" title="Como la 4.ª conjugación"' : "") + ctx.attr + ">" + html + "</td>";
+}
+
+function tablaNombre(T, sec, apT, apId){
+  const cols = T.cols, tid = "T" + (nTabla++);
+  // raíz por columna a partir de las formas oblicuas (sin nom. y voc.)
+  const raices = cols.map((_, j) => T.des ? raizComun(T.grupos.flatMap(g => g.filas.filter(f => !/^(nom|voc)/.test(f[0])).map(f => limpia(f[j + 1]).replace(/\s*\(.*$/, "")))) : "");
+  const cab = c => (T.plano ? esc(c[0]) : linkVox(c[0])) + (c[1] ? "<small>" + esc(c[1]) + "</small>" : "");
+  if (!T.plano && T.grupos.length === 2 && T.grupos[0].h === "Singular" && cols.length <= 4){
+    // Singular y plural lado a lado: la mitad de alto
+    let h = '<div class="marco"><table class="pt lado"><thead><tr><th></th>' + cols.map(c => '<th colspan="2" class="mod">' + cab(c) + "</th>").join("") + "</tr>";
+    h += '<tr class="np"><th></th>' + cols.map(() => '<th>sing.</th><th>pl.</th>').join("") + "</tr></thead><tbody>";
+    const [G1, G2] = T.grupos;
+    G1.filas.forEach((f, i) => {
+      h += "<tr><th>" + esc(f[0]) + "</th>";
+      cols.forEach((_, j) => [G1, G2].forEach(g => {
+        const fila = g.filas[i];
+        const ctx = () => apT + " · " + cols[j][0].trim() + " · " + g.h.toLowerCase() + " · " + fila[0];
+        ctx.sec = sec; ctx.attr = "";
+        ctx.meta = {tipo: sec === "adjetivos" ? "a" : "n", ap: apId, tid, col: j, colH: cols[j][0].trim(), colG: cols[j][1], num: g.h, caso: fila[0]};
+        h += celda(fila[j + 1], raices[j], null, ctx);
+      }));
+      h += "</tr>";
+    });
+    return h + "</tbody></table></div>";
+  }
+  let h = '<div class="marco"><table class="pt"><thead><tr><th></th>';
+  h += cols.map(c => "<th>" + cab(c) + "</th>").join("");
+  h += "</tr></thead><tbody>";
+  for (const g of T.grupos){
+    h += '<tr class="g"><th colspan="' + (cols.length + 1) + '">' + esc(g.h) + "</th></tr>";
+    for (const f of g.filas){
+      h += "<tr><th>" + esc(f[0]) + "</th>";
+      f.slice(1).forEach((v, j) => {
+        const ctx = () => apT + " · " + (T.plano ? f[0] : cols[j][0].trim()) + " · " + g.h.toLowerCase() + " · " + f[0];
+        ctx.sec = sec; ctx.attr = "";
+        if (!T.plano) ctx.meta = {tipo: sec === "adjetivos" ? "a" : "n", ap: apId, tid, col: j, colH: cols[j][0].trim(), colG: cols[j][1], num: g.h, caso: f[0]};
+        h += celda(v, raices[j], null, ctx);
+      });
+      h += "</tr>";
+    }
+  }
+  return h + "</tbody></table></div>";
+}
+
+let nTabla = 0;
+function tablaVerbo(V, sec, apT, apId){
+  const cab = V.irr ? IRR : VERBOS.map(v => [v[0], v[2], v[1]]);
+  const k = "t" + (nTabla++);
+  let h = "";
+  if (!V.irr) h += '<div class="seg" data-filtro="' + k + '"><button aria-pressed="true" data-c="">Todas</button>' + VERBOS.map((v, j) => '<button aria-pressed="false" data-c="' + j + '">' + v[1].replace(" conjugación", "").replace("conjugación ", "") + "</button>").join("") + "</div>";
+  h += '<div class="marco"><table class="pt" id="' + k + '"><thead><tr><th></th>';
+  h += cab.map((c, j) => '<th data-c="' + j + '">' + linkVox(c[0]) + "<small>" + esc(V.irr ? c[1] : c[2]) + "</small></th>").join("");
+  h += "</tr></thead><tbody>";
+  for (const t of V.tiempos){
+    h += '<tr class="g"><th colspan="' + (cab.length + 1) + '">' + esc(t.h) + "</th></tr>";
+    const raices = cab.map((_, j) => V.des ? raizComun(t.filas.map(f => limpia(f[j + 1]))) : "");
+    for (const f of t.filas){
+      h += "<tr><th>" + esc(f[0]) + "</th>";
+      f.slice(1).forEach((v, j) => {
+        const ctx = () => apT + " · " + cab[j][0] + " · " + t.h.toLowerCase() + " · " + f[0];
+        ctx.sec = sec; ctx.attr = ' data-c="' + j + '"';
+        ctx.meta = {tipo: "v", ap: apId, modelo: cab[j][0], tiempo: t.h, per: PERS.indexOf(f[0])};
+        h += celda(v, raices[j], V.notas, ctx);
+      });
+      h += "</tr>";
+    }
+  }
+  h += "</tbody></table></div>";
+  // Versión síntesis: una fila por tiempo, con la 1.ª persona y las desinencias
+  let sx = '<div class="marco v-sint"><table class="pt sint"><thead><tr><th></th>' + cab.map(c => "<th>" + linkVox(c[0]) + "<small>" + esc(V.irr ? c[1] : c[2]) + "</small></th>").join("") + "</tr></thead><tbody>";
+  for (const t of V.tiempos){
+    sx += "<tr><th>" + esc(t.h.replace("Pretérito", "Pret.")) + "</th>";
+    cab.forEach((_, j) => {
+      const fs = t.filas.map(f => limpia(f[j + 1]));
+      const r = raizComun(fs);
+      let txt;
+      if (fs.every(f => / /.test(f))){  // perifrásticas: participio + sum
+        const sg = fs.slice(0, 3), pl = fs.slice(3);
+        txt = esc(sg[0]) + ", " + sg.slice(1).map(f => f.split(" ")[1]).join(", ") + " · " + esc(pl[0].split(" ")[0]) + " " + pl.map(f => f.split(" ")[1]).join(", ");
+      } else if (r && r.length >= 2) txt = esc(fs[0]) + ", " + fs.slice(1).map(f => f === "–" ? "–" : "<b>-" + esc(f.slice(r.length)) + "</b>").join(", ");
+      else txt = fs.map(esc).join(", ");
+      sx += "<td>" + txt + "</td>";
+    });
+    sx += "</tr>";
+  }
+  h = '<div class="v-comp">' + h + "</div>" + sx + "</tbody></table></div>";
+  if (V.notas) h += Object.entries(V.notas).map(([n, t]) => '<p class="ref"><sup>' + n + "</sup> " + esc(t) + "</p>").join("");
+  return h;
+}
+
+function bloque(b, sec, apT, apId){
+  if (b.tabla) return tablaNombre(b.tabla, sec, apT, apId);
+  if (b.verbo) return tablaVerbo(b.verbo, sec, apT, apId);
+  if (b.txt) return '<p class="txt det">' + b.txt + "</p>";
+  if (b.nota) return '<p class="nota det">' + b.nota + "</p>";
+  if (b.ref) return '<p class="ref det">' + esc(b.ref) + "</p>";
+  if (b.lista) return '<dl class="lista">' + b.lista.map(([a, d]) => "<dt>" + (/[ā-ū]|^[a-z]+$/.test(a) && !/\)/.test(a) ? '<span class="la">' + esc(a) + "</span>" : esc(a)) + "</dt><dd>" + d + "</dd>").join("") + "</dl>";
+  if (b.cita) return '<div class="cita det">' + b.cita[0] + '<span class="es">' + esc(b.cita[1]) + "</span></div>";
+  if (b.ej) return '<div class="ej det"><div class="ej-h">Ejercicio · ' + esc(b.ej.t) + '<button class="act" data-sol>Ver soluciones</button></div><ol>' + b.ej.items.map(([e, s]) => "<li>" + e + '<span class="sol">' + esc(s) + "</span></li>").join("") + "</ol></div>";
+  return "";
+}
+
+// Nominativo y vocativo, en filas separadas (el vocativo propio va en el original como «(voc. serve)»)
+const sinVoc = v => typeof v === "string" ? v.replace(/\s*\(voc\.\s*[^)]*\)/, "") : v;
+const soloVoc = v => { if (typeof v !== "string") return v; const m = v.match(/\(voc\.\s*([^)]*)\)/); return m ? m[1].trim() : v; };
+for (const s of SECCIONES) for (const a of s.aps) for (const b of a.b){
+  if (!b.tabla) continue;
+  for (const g of b.tabla.grupos){
+    const nuevas = [];
+    for (const f of g.filas){
+      if (f[0] === "nom. y voc."){ nuevas.push(["nominativo"].concat(f.slice(1).map(sinVoc))); nuevas.push(["vocativo"].concat(f.slice(1).map(soloVoc))); }
+      else nuevas.push(f);
+    }
+    g.filas = nuevas;
+  }
+}
+const HTML = {};
+for (const s of SECCIONES){
+  let h = "<h1>" + s.h + '</h1><p class="sub">' + esc(s.sub) + "</p>";
+  if (s.sub2) h += '<div class="subsecs">' + s.sub2.map(([id, t]) => '<button class="mode" data-ir="' + id + '">' + esc(t) + "</button>").join("") + "</div>";
+  h += '<div class="aps">';
+  for (const a of s.aps){
+    const apT = (a.n && a.n !== "·" ? a.n + " " : "") + a.t.replace(/<[^>]+>/g, "");
+    const ancha = a.b.some(b => b.verbo || (b.tabla && b.tabla.cols.length > 3));
+    const soloTexto = !a.b.some(b => b.verbo || b.tabla || b.lista);
+    h += '<section class="ap' + (ancha ? " ancha" : "") + (soloTexto ? " det" : "") + '" id="' + a.id + '"><div class="ap-h"><span class="ap-n">' + esc(a.n || "") + '</span><h2 class="ap-t">' + a.t + "</h2></div>";
+    if (a.mod) h += '<p class="modelos">' + a.mod + "</p>";
+    h += '<div class="cuerpo">' + a.b.map(b => bloque(b, s.id, apT, a.id)).join("") + "</div></section>";
+  }
+  HTML[s.id] = h + "</div>";
+}
+// Temas buscables (títulos de apartado)
+const TEMAS = SECCIONES.flatMap(s => s.aps.map(a => ({t:a.t.replace(/<[^>]+>/g, ""), sec:s.id, ap:a.id, p:plano(a.t.replace(/<[^>]+>/g, "") + " " + s.t)})));
+
+const secsEl = $("#secs"), vista = $("#vista"), resEl = $("#resultados"), qEl = $("#q");
+secsEl.innerHTML = '<button class="mode" data-sec="">Índice</button>' + SECCIONES.map(s => '<button class="mode" data-sec="' + s.id + '">' + esc(s.t) + "</button>").join("") + '<button class="mode pr" data-sec="practica">Práctica ✦</button>';
+
+function indice(){
+  return '<h1>Morfología <i>latina</i></h1><p class="sub">Paradigmas de la gramática: nombres, adjetivos, adverbios y verbos. Busca cualquier forma para ver qué es, o entra en una parte.</p><div class="indice">' +
+    SECCIONES.map(s => '<button data-sec="' + s.id + '"><b>' + esc(s.t) + "</b><span>" + esc(s.sub) + "</span></button>").join("") +
+    '<button data-sec="practica" class="pr-card"><b>Práctica ✦</b><span>Retos autocorregidos con puntuación: reconocer, producir y traducir formas.</span></button></div>';
+}
+
+let actual = null;
+function mostrar(sec, ap, celdaId){
+  if (sec !== actual || (sec === "practica" && !celdaId && !ap)){
+    vista.innerHTML = sec === "practica" ? Practica.inicio() : sec ? HTML[sec] : indice();
+    actual = sec;
+    try { const f = JSON.parse(localStorage.getItem("gram-filtros") || "{}"); for (const k in f) aplicaFiltro(k, f[k]); } catch(_){}
+  }
+  secsEl.querySelectorAll("[data-sec]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sec === (sec || ""))));
+  const act = secsEl.querySelector('[aria-pressed="true"]'); if (act) act.scrollIntoView({block:"nearest", inline:"nearest"});
+  vista.querySelectorAll(".subsecs [data-ir]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ir === ap)));
+  const h = "#" + (sec || "") + (ap ? "/" + ap : "");
+  if (location.hash !== h && !(h === "#" && !location.hash)) history.replaceState(null, "", h === "#" ? location.pathname : h);
+  if (celdaId){
+    const c = document.getElementById(celdaId);
+    if (c && c.closest(".v-comp") && document.body.classList.contains("sintesis")) ponModo("completa");
+    if (c){ const t = c.closest("table"); if (t && t.classList.contains("solo") && !c.classList.contains("on")) aplicaFiltro(t.id, ""); c.scrollIntoView({block:"center", behavior:"smooth"}); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); }
+  } else if (ap){ const a = document.getElementById(ap); if (a) a.scrollIntoView({block:"start", behavior:"smooth"}); }
+  else window.scrollTo({top:0});
+}
+
+function aplicaFiltro(k, c){
+  const t = document.getElementById(k); if (!t) return;
+  t.classList.toggle("solo", c !== "");
+  t.querySelectorAll("[data-c]").forEach(el => el.classList.toggle("on", el.dataset.c === c));
+  const seg = vista.querySelector('[data-filtro="' + k + '"]');
+  if (seg) seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === c)));
+}
+
+// ——— Búsqueda ———
+let resSel = -1, resItems = [];
+function buscar(){
+  const q = qEl.value.trim();
+  document.body.classList.toggle("has-q", !!q);
+  if (!q){ resEl.hidden = true; vista.hidden = false; return; }
+  const p = plano(q).replace(/[^a-z ]/g, "");
+  const exactas = INDICE.filter(x => x.p === p);
+  const prefijo = p.length >= 3 ? INDICE.filter(x => x.p !== p && x.p.startsWith(p)) : [];
+  const temas = p.length >= 3 ? TEMAS.filter(t => t.p.includes(p)) : [];
+  const vistos = new Set(); resItems = [];
+  for (const t of temas) resItems.push({tema:t});
+  for (const x of exactas.concat(prefijo)){ const k = x.forma + "|" + x.donde; if (!vistos.has(k)){ vistos.add(k); resItems.push(x); } }
+  resItems = resItems.slice(0, 60);
+  let h = '<div class="res-list">';
+  if (!resItems.length) h += '<div class="res-vacio">No aparece en las tablas de la gramática. <a class="lnk" href="' + VOX + encodeURIComponent(q) + '">Buscar «' + esc(q) + '» en el diccionario →</a></div>';
+  resItems.forEach((x, i) => {
+    h += x.tema ? '<button class="res-item" data-i="' + i + '"><span class="f">' + esc(x.tema.t) + '</span><span class="d">Apartado · ' + esc(SECCIONES.find(s => s.id === x.tema.sec).t) + "</span></button>"
+               : '<button class="res-item" data-i="' + i + '"><span class="f">' + esc(x.forma) + '</span><span class="d">' + esc(x.donde) + "</span></button>";
+  });
+  h += "</div>";
+  if (resItems.length) h += '<p class="ref" style="margin-top:10px"><a class="lnk" href="' + VOX + encodeURIComponent(q) + '">Buscar «' + esc(q) + '» en el diccionario →</a></p>';
+  resEl.innerHTML = h; resEl.hidden = false; vista.hidden = true; resSel = -1;
+}
+function abrirRes(i){
+  const x = resItems[i]; if (!x) return;
+  qEl.value = ""; buscar();
+  if (x.tema) mostrar(x.tema.sec, x.tema.ap); else mostrar(x.sec, null, x.celda);
+}
+
+qEl.addEventListener("input", buscar);
+qEl.addEventListener("keydown", e => {
+  const items = resEl.querySelectorAll(".res-item");
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if (!items.length) return; resSel = (resSel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach((b, i) => b.classList.toggle("sel", i === resSel)); items[resSel].scrollIntoView({block:"nearest"}); }
+  else if (e.key === "Enter"){ abrirRes(resSel < 0 ? 0 : resSel); qEl.blur(); }
+  else if (e.key === "Escape"){ qEl.value = ""; buscar(); }
+});
+$("#clear").addEventListener("click", () => { qEl.value = ""; buscar(); qEl.focus(); });
+resEl.addEventListener("click", e => { const b = e.target.closest(".res-item"); if (b) abrirRes(+b.dataset.i); });
+document.addEventListener("keydown", e => {
+  if ((e.key === "/" && document.activeElement !== qEl) || (e.key === "k" && (e.metaKey || e.ctrlKey))){ e.preventDefault(); qEl.focus(); qEl.select(); }
+});
+
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-sec]"); if (s){ qEl.value = ""; buscar(); mostrar(s.dataset.sec || null); return; }
+  const ir = e.target.closest("[data-ir]"); if (ir){ mostrar(actual, ir.dataset.ir); return; }
+  const f = e.target.closest(".seg[data-filtro] button");
+  if (f){ const k = f.parentElement.dataset.filtro; aplicaFiltro(k, f.dataset.c);
+    try { const o = JSON.parse(localStorage.getItem("gram-filtros") || "{}"); o[k] = f.dataset.c; localStorage.setItem("gram-filtros", JSON.stringify(o)); } catch(_){}
+    return; }
+  const sol = e.target.closest("[data-sol]"); if (sol){ const ej = sol.closest(".ej"); ej.classList.toggle("ver"); sol.textContent = ej.classList.contains("ver") ? "Ocultar soluciones" : "Ver soluciones"; }
+});
+$("#home").addEventListener("click", () => { qEl.value = ""; buscar(); mostrar(null); });
+
+// Síntesis / Completa (se recuerda; por defecto, Síntesis)
+function ponModo(m){
+  document.body.classList.toggle("sintesis", m === "sintesis");
+  document.querySelectorAll("#vmodo button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vm === m)));
+  try { localStorage.setItem("gram-modo", m); } catch(_){}
+}
+let modoIni = "sintesis"; try { modoIni = localStorage.getItem("gram-modo") || "sintesis"; } catch(_){}
+ponModo(modoIni);
+$("#vmodo").addEventListener("click", e => { const b = e.target.closest("button"); if (b) ponModo(b.dataset.vm); });
+
+// Tema claro/oscuro (comparte preferencia con el diccionario si están en el mismo origen)
+const root = document.documentElement;
+try { const t = localStorage.getItem("vox-theme"); if (t) root.dataset.theme = t; } catch(e){}
+$("#theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("vox-theme", root.dataset.theme); } catch(e){}
+});
+const hdr = $("#hdr");
+addEventListener("scroll", () => hdr.classList.toggle("scrolled", scrollY > 4), {passive:true});
+
+// ——— Práctica: retos autocorregidos ———
+const Practica = (() => {
+  // Español: sustantivos y adjetivos de los modelos
+  const NES = {puella:["niña","niñas","f"], servus:["esclavo","esclavos","m"], puer:["niño","niños","m"], magister:["maestro","maestros","m"], templum:["templo","templos","m"],
+    deus:["dios","dioses","m"], vir:["hombre","hombres","m"], "mercātor":["mercader","mercaderes","m"], "leō":["león","leones","m"], "cīvis":["ciudadano","ciudadanos","m"],
+    "rēx":["rey","reyes","m"], urbs:["ciudad","ciudades","f"], "nōmen":["nombre","nombres","m"], tempus:["tiempo","tiempos","m"], mare:["mar","mares","m"],
+    manus:["mano","manos","f"], "genū":["rodilla","rodillas","f"], domus:["casa","casas","f"], "diēs":["día","días","m"]};
+  const AES = {bonus:"bueno", pulcher:"hermoso", miser:"desgraciado", "ācer":"agudo", fortis:"valiente", "fēlīx":"dichoso", "ingēns":"enorme", vetus:"viejo"};
+  const adjEs = (a, g, pl) => { const b = AES[a]; if (b.endsWith("o")) return b.slice(0, -1) + (g === "f" ? "a" : "o") + (pl ? "s" : ""); return b + (pl ? "s" : ""); };
+  const art = (g, pl) => pl ? (g === "f" ? "las" : "los") : (g === "f" ? "la" : "el");
+  function frase(caso, g, pl, sust){
+    const a = art(g, pl), sn = a + " " + sust;
+    if (caso === "vocativo") return "¡" + sust + "!";
+    if (caso === "nominativo") return sn + " (sujeto)";
+    if (caso === "acusativo") return sn + " (complemento directo)";
+    if (caso === "genitivo") return (a === "el" ? "del" : "de " + a) + " " + sust;
+    if (caso === "dativo") return "para " + sn + " (complemento indirecto)";
+    return "con / por " + sn + " (ablativo)";
+  }
+  // Español: verbos
+  const R = (r, t) => t.split(" ").map(x => r + x);
+  const AR = r => ({pres:R(r,"o as a amos áis an"), fut:R(r,"aré arás ará aremos aréis arán"), imp:R(r,"aba abas aba ábamos abais aban"), pret:R(r,"é aste ó amos asteis aron"),
+    sp:R(r,"e es e emos éis en"), si:R(r,"ara aras ara áramos arais aran"), part:r + "ado"});
+  const VES = {
+    "portō":AR("llev"), "doceō":AR("enseñ"), "trahō":AR("arrastr"), "ferō":AR("llev"),
+    "audiō":{pres:["oigo","oyes","oye","oímos","oís","oyen"], fut:R("oi","ré rás rá remos réis rán"), imp:R("oí","a as a amos ais an"), pret:["oí","oíste","oyó","oímos","oísteis","oyeron"], sp:R("oig","a as a amos áis an"), si:R("oy","era eras era éramos erais eran"), part:"oído"},
+    "capiō":{pres:["cojo","coges","coge","cogemos","cogéis","cogen"], fut:R("coge","ré rás rá remos réis rán"), imp:R("cogí","a as a amos ais an"), pret:["cogí","cogiste","cogió","cogimos","cogisteis","cogieron"], sp:R("coj","a as a amos áis an"), si:R("cogi","era eras era éramos erais eran"), part:"cogido"},
+    "sum":{pres:["soy","eres","es","somos","sois","son"], fut:R("se","ré rás rá remos réis rán"), imp:["era","eras","era","éramos","erais","eran"], pret:["fui","fuiste","fue","fuimos","fuisteis","fueron"], sp:R("se","a as a amos áis an"), si:R("fu","era eras era éramos erais eran"), part:"sido"},
+    "possum":{pres:["puedo","puedes","puede","podemos","podéis","pueden"], fut:R("pod","ré rás rá remos réis rán"), imp:R("podí","a as a amos ais an"), pret:["pude","pudiste","pudo","pudimos","pudisteis","pudieron"], sp:["pueda","puedas","pueda","podamos","podáis","puedan"], si:R("pudi","era eras era éramos erais eran"), part:"podido"},
+    "eō":{pres:["voy","vas","va","vamos","vais","van"], fut:R("i","ré rás rá remos réis rán"), imp:["iba","ibas","iba","íbamos","ibais","iban"], pret:["fui","fuiste","fue","fuimos","fuisteis","fueron"], sp:R("vay","a as a amos áis an"), si:R("fu","era eras era éramos erais eran"), part:"ido"},
+    "volō":{pres:["quiero","quieres","quiere","queremos","queréis","quieren"], fut:R("quer","ré rás rá remos réis rán"), imp:R("querí","a as a amos ais an"), pret:["quise","quisiste","quiso","quisimos","quisisteis","quisieron"], sp:["quiera","quieras","quiera","queramos","queráis","quieran"], si:R("quisi","era eras era éramos erais eran"), part:"querido"}};
+  const HABER = {pres:["he","has","ha","hemos","habéis","han"], fut:R("hab","ré rás rá remos réis rán"), imp:R("habí","a as a amos ais an"), sp:R("hay","a as a amos áis an"), si:R("hubi","era eras era éramos erais eran")};
+  const PRON = ["(yo)","(tú)","(él)","(nosotros)","(vosotros)","(ellos)"];
+  const VOZ = {"v-ia":["ind","act"], "v-ip":["ind","pas"], "v-sa":["sub","act"], "v-sp":["sub","pas"], "i-ind":["ind","act"], "i-sub":["sub","act"]};
+  const TK = {"Presente":"pres","Futuro imperfecto":"fut","Pretérito imperfecto":"imp","Pretérito perfecto":"perf","Futuro perfecto":"fperf","Pretérito pluscuamperfecto":"plq"};
+  function traduce(m){
+    let [modo, voz] = VOZ[m.ap] || ["ind","act"];
+    let V = VES[m.modelo], p = m.per, t = TK[m.tiempo], pl = p >= 3;
+    if (m.modelo === "fīō"){ V = VES["sum"]; voz = "pas"; }
+    if (!V || p < 0) return null;
+    const SER = VES["sum"];
+    const part = (m.modelo === "fīō" ? "hecho" : V.part) + (voz === "pas" && pl ? "s" : "");
+    let r;
+    if (voz === "act"){
+      if (modo === "ind") r = t === "pres" ? V.pres[p] : t === "fut" ? V.fut[p] : t === "imp" ? V.imp[p] : t === "perf" ? V.pret[p] + " / " + HABER.pres[p] + " " + part : t === "fperf" ? HABER.fut[p] + " " + part : HABER.imp[p] + " " + part;
+      else r = t === "pres" ? V.sp[p] : t === "imp" ? V.si[p] : t === "perf" ? HABER.sp[p] + " " + part : HABER.si[p] + " " + part;
+    } else {
+      if (modo === "ind") r = t === "pres" ? SER.pres[p] : t === "fut" ? SER.fut[p] : t === "imp" ? SER.imp[p] : t === "perf" ? SER.pret[p] + " / " + HABER.pres[p] + " sido" : t === "fperf" ? HABER.fut[p] + " sido" : HABER.imp[p] + " sido";
+      else r = t === "pres" ? SER.sp[p] : t === "imp" ? SER.si[p] : t === "perf" ? HABER.sp[p] + " sido" : HABER.si[p] + " sido";
+      r += " " + part;
+    }
+    return PRON[p] + " " + r;
+  }
+  const VOZTXT = {"v-ia":"indicativo activo","v-ip":"indicativo pasivo","v-sa":"subjuntivo activo","v-sp":"subjuntivo pasivo","i-ind":"indicativo","i-sub":"subjuntivo"};
+  const analisis = m => m.tipo === "v" ? PERS[m.per] + " · " + m.tiempo.toLowerCase() + " · " + VOZTXT[m.ap]
+                                       : m.caso + " " + m.num.toLowerCase() + (m.tipo === "a" ? " · " + generoTxt(m.colG) : "");
+  const generoTxt = g => g.startsWith("masc. y") ? "masc./fem." : g.startsWith("masc") ? "masculino" : g.startsWith("fem") ? "femenino" : "neutro";
+
+  // Temas
+  const TEMAS = [
+    {k:"n", t:"Nombres", f:m => m.tipo === "n"},
+    {k:"a", t:"Adjetivos", f:m => m.tipo === "a"},
+    {k:"ia", t:"Indicativo activo", f:m => m.ap === "v-ia"},
+    {k:"ip", t:"Indicativo pasivo", f:m => m.ap === "v-ip"},
+    {k:"s", t:"Subjuntivo", f:m => m.ap === "v-sa" || m.ap === "v-sp"},
+    {k:"irr", t:"Irregulares", f:m => m.ap === "i-ind" || m.ap === "i-sub"}];
+  const MODOS = [["mix","Mezcla"],["rec","Reconocer"],["pro","Producir"],["tra","Traducir"]];
+  const RANGOS = [[0,"Tīrō","recluta"],[40,"Mīles","legionario"],[60,"Centuriō","centurión"],[80,"Cōnsul","cónsul"],[95,"Cicerō redivīvus","Cicerón resucitado"]];
+
+  // Utilidades
+  const norm = s => plano(s).replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+  const conMacron = s => s.normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+  function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(_){ return d; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(_){} };
+
+  // Estado
+  let cfg = leer("gram-pr-cfg", {temas:["n","a","ia"], modo:"mix", n:10, reloj:false});
+  let juego = null;
+
+  // Código de reto: temas + modo + longitud + semilla → mismas preguntas para todos
+  function codigo(c, seed){
+    const mask = TEMAS.reduce((m, t, i) => m | (c.temas.includes(t.k) ? 1 << i : 0), 0);
+    return (mask.toString(36) + MODOS.findIndex(m => m[0] === c.modo) + (c.n === 20 ? "l" : "c") + (c.reloj ? "r" : "s")).toUpperCase() + "-" + seed.toString(36).toUpperCase().padStart(4, "0");
+  }
+  function leerCodigo(s){
+    const m = String(s).trim().toLowerCase().match(/^([0-9a-z]+?)([0-3])([lc])([rs])-([0-9a-z]{1,6})$/);
+    if (!m) return null;
+    const mask = parseInt(m[1], 36);
+    return {cfg:{temas:TEMAS.filter((t, i) => mask & (1 << i)).map(t => t.k), modo:MODOS[+m[2]][0], n:m[3] === "l" ? 20 : 10, reloj:m[4] === "r"}, seed:parseInt(m[5], 36)};
+  }
+
+  // Preguntas
+  function pool(temas){ const fs = TEMAS.filter(t => temas.includes(t.k)); return INDICE.filter(x => x.meta && x.meta.tipo && fs.some(t => t.f(x.meta))); }
+  const mismoModelo = (a, b) => a.meta.tipo === b.meta.tipo && a.meta.ap === b.meta.ap && (a.meta.tipo === "v" ? a.meta.modelo === b.meta.modelo : a.meta.colH === b.meta.colH);
+  const lemaDe = m => m.tipo === "v" ? m.modelo : m.colH;
+  const temaDe = m => TEMAS.find(t => t.f(m)).k;
+  function sustEs(m){
+    const n = NES[m.colH]; if (!n) return null;
+    return frase(m.caso, n[2], m.num === "Plural", m.num === "Plural" ? n[1] : n[0]);
+  }
+  function opciones(R, correcta, malas, k = 4){
+    const set = new Set([correcta]); const out = [correcta];
+    for (const x of malas.sort(() => R() - .5)){ if (out.length >= k) break; if (!set.has(x)){ set.add(x); out.push(x); } }
+    return out.sort(() => R() - .5);
+  }
+  function generar(c, seed){
+    const R = rng(seed), P = pool(c.temas);
+    const qs = [], usados = new Set();
+    let intentos = 0;
+    while (qs.length < c.n && intentos++ < 500 && P.length){
+      const x = P[Math.floor(R() * P.length)];
+      if (usados.has(x.forma + x.meta.ap)) continue;
+      const her = P.filter(y => mismoModelo(x, y));
+      const tipos = c.modo === "mix" ? ["rec","pro","tra"] : [c.modo];
+      let tipo = tipos[Math.floor(R() * tipos.length)];
+      let q = null;
+      const vale = her.filter(y => y.forma === x.forma);   // la forma puede tener varios análisis
+      if (tipo === "tra" && x.meta.tipo === "a") tipo = R() < .5 ? "frase" : "rec";
+      if (tipo === "rec"){
+        const ok = new Set(vale.map(y => analisis(y.meta)));
+        const cor = analisis(x.meta);
+        q = {tipo, enun:"¿Qué forma es?", lat:x.forma, lema:lemaDe(x.meta), opciones:opciones(R, cor, her.map(y => analisis(y.meta)).filter(a => !ok.has(a))), cor, acepta:[...ok]};
+      } else if (tipo === "pro"){
+        const acepta = her.filter(y => analisis(y.meta) === analisis(x.meta)).map(y => y.forma);
+        q = {tipo, enun:"Escribe la forma", pista:lemaDe(x.meta) + " → " + analisis(x.meta), cor:x.forma, acepta};
+      } else if (tipo === "tra"){
+        const es = x.meta.tipo === "v" ? traduce(x.meta) : sustEs(x.meta);
+        if (!es) continue;
+        const okEs = new Set(vale.map(y => y.meta.tipo === "v" ? traduce(y.meta) : sustEs(y.meta)));
+        if (R() < .5){
+          const malas = her.map(y => y.meta.tipo === "v" ? traduce(y.meta) : sustEs(y.meta)).filter(e => e && !okEs.has(e));
+          q = {tipo:"la-es", enun:"Traduce", lat:x.forma, lema:lemaDe(x.meta), opciones:opciones(R, es, malas), cor:es, acepta:[...okEs]};
+        } else {
+          const acepta = her.filter(y => (y.meta.tipo === "v" ? traduce(y.meta) : sustEs(y.meta)) === es).map(y => y.forma);
+          q = {tipo:"es-la", enun:"Pon en latín", pista:"(" + lemaDe(x.meta) + ") " + es, cor:x.forma, acepta};
+        }
+      }
+      if (tipo === "frase"){ q = fraseAdj(R, x); if (!q) continue; }
+      if (!q) continue;
+      q.meta = x.meta; q.celda = x.celda; q.sec = x.sec; q.tema = temaDe(x.meta);
+      usados.add(x.forma + x.meta.ap); qs.push(q);
+    }
+    return qs;
+  }
+  // Adjetivo + nombre concertados (como el ejercicio 2.6 del libro)
+  function fraseAdj(R, x){
+    const nombres = INDICE.filter(y => y.meta && y.meta.tipo === "n" && NES[y.meta.colH] && y.meta.caso === x.meta.caso && y.meta.num === x.meta.num && ["n1","n2","n3","n4","n5"].includes(y.meta.ap));
+    const g = generoTxt(x.meta.colG);
+    const cand = nombres.filter(y => { const gn = y.meta.colG.trim()[0]; return g === "neutro" ? gn === "n" : g === "femenino" ? gn === "f" : g === "masculino" ? gn === "m" : gn !== "n"; });
+    if (!cand.length) return null;
+    const n = cand[Math.floor(R() * cand.length)];
+    const adjLema = adjDe(x.meta);
+    const ne = NES[n.meta.colH], pl = x.meta.num === "Plural";
+    const es = frase(x.meta.caso, ne[2], pl, (pl ? ne[1] : ne[0]) + " " + adjEs(adjLema, ne[2], pl));
+    const adjs = INDICE.filter(y => y.meta && y.meta.tipo === "a" && y.meta.tid === x.meta.tid && adjDe(y.meta) === adjLema && y.meta.caso === x.meta.caso && y.meta.num === x.meta.num && generoOk(y.meta.colG, n.meta.colG)).map(y => y.forma);
+    const ns = INDICE.filter(y => y.meta && y.meta.tipo === "n" && y.meta.colH === n.meta.colH && y.meta.caso === x.meta.caso && y.meta.num === x.meta.num).map(y => y.forma);
+    const acepta = [];
+    for (const a of adjs) for (const b of ns){ acepta.push(a + " " + b, b + " " + a); }
+    return {tipo:"frase", enun:"Pon en latín (concordancia)", pista:"(" + adjLema + " + " + n.meta.colH + ") " + es, cor:adjs[0] + " " + ns[0], acepta};
+  }
+  const generoOk = (adjG, nomG) => { const g = generoTxt(adjG), n = nomG.trim()[0]; return g === "neutro" ? n === "n" : g === "masc./fem." ? n !== "n" : g === "masculino" ? n === "m" : n === "f"; };
+  function adjDe(m){
+    // la columna de un femenino o neutro pertenece al adjetivo de la primera columna «masc.» anterior
+    const cols = INDICE.filter(y => y.meta && y.meta.tipo === "a" && y.meta.tid === m.tid);
+    let lema = m.colH, mejor = -1;
+    for (const y of cols) if (y.meta.colG.startsWith("masc") && y.meta.col <= m.col && y.meta.col > mejor){ mejor = y.meta.col; lema = y.meta.colH; }
+    return lema;
+  }
+
+  // Vistas
+  function inicio(){
+    const dom = leer("gram-pr-dominio", {}), rec = leer("gram-pr-record", 0);
+    let h = '<h1>Práctica <i>autocorregida</i></h1><p class="sub">Retos de 10 o 20 preguntas sobre las tablas de esta gramática. Las cantidades (ā, ē…) no son obligatorias, pero si las pones bien suman puntos extra.</p>';
+    h += '<div class="pr-panel"><div class="label" style="margin-top:0">Temas</div><div class="chips">' + TEMAS.map(t => '<button class="chip pr-tema" aria-pressed="' + cfg.temas.includes(t.k) + '" data-t="' + t.k + '">' + esc(t.t) + "</button>").join("") + "</div>";
+    h += '<div class="label">Tipo de pregunta</div><div class="seg pr-modo">' + MODOS.map(([k, t]) => '<button data-m="' + k + '" aria-pressed="' + (cfg.modo === k) + '">' + t + "</button>").join("") + "</div>";
+    h += '<div class="pr-fila"><div><div class="label">Preguntas</div><div class="seg pr-n"><button data-n="10" aria-pressed="' + (cfg.n === 10) + '">10</button><button data-n="20" aria-pressed="' + (cfg.n === 20) + '">20</button></div></div>';
+    h += '<div><div class="label">Contrarreloj</div><div class="seg pr-reloj"><button data-r="0" aria-pressed="' + !cfg.reloj + '">No</button><button data-r="1" aria-pressed="' + cfg.reloj + '">20 s por pregunta</button></div></div></div>';
+    h += '<div class="pr-go"><button class="pr-btn" data-pr="empezar">Empezar reto</button><span class="pr-o">o</span><input id="pr-cod" class="pr-in" placeholder="Código de reto" aria-label="Código de reto"><button class="act" data-pr="codigo">Jugar ese reto</button></div>';
+    h += '<p class="ref">Con el mismo código, todos los compañeros reciben las mismas preguntas: comparad puntuaciones.</p></div>';
+    h += '<div class="pr-panel"><div class="label" style="margin-top:0">Tu progreso' + (rec ? ' · récord: <b class="pr-rec">' + rec + " puntos</b>" : "") + '</div>';
+    const filas = TEMAS.map(t => { const d = dom[t.k] || [0, 0]; const pc = d[1] ? Math.round(100 * d[0] / d[1]) : 0;
+      return '<div class="pr-dom"><span>' + esc(t.t) + '</span><div class="pr-bar"><i style="width:' + pc + '%"></i></div><span class="pr-pc">' + (d[1] ? pc + " % · " + d[1] : "—") + "</span></div>"; }).join("");
+    h += filas + (Object.keys(dom).length ? '<button class="act" data-pr="borrar" style="margin-top:10px">Borrar progreso</button>' : "") + "</div>";
+    return h;
+  }
+  function empezar(c, seed){
+    if (!c.temas.length){ toast("Elige al menos un tema"); return; }
+    cfg = c; guardar("gram-pr-cfg", cfg);
+    const qs = generar(c, seed);
+    if (!qs.length){ toast("No hay preguntas para esos temas y ese tipo"); return; }
+    juego = {qs, i:0, pts:0, racha:0, mejorRacha:0, res:[], cod:codigo(c, seed), t0:0, timer:null};
+    pintar();
+  }
+  function pintar(){
+    const q = juego.qs[juego.i], n = juego.qs.length;
+    let h = '<div class="pr-top"><span>Pregunta <b>' + (juego.i + 1) + "</b> de " + n + '</span><span class="pr-racha">' + (juego.racha >= 3 ? "🔥 racha " + juego.racha + " · ×" + mult() : "") + '</span><span class="pr-pts"><b>' + juego.pts + "</b> pts</span></div>";
+    h += '<div class="pr-prog"><i style="width:' + (100 * juego.i / n) + '%"></i></div>';
+    if (cfg.reloj) h += '<div class="pr-reloj-bar"><i id="pr-t"></i></div>';
+    h += '<div class="pr-q"><div class="pr-enun">' + esc(q.enun) + "</div>";
+    if (q.lat) h += '<div class="pr-lat">' + esc(q.lat) + '</div><div class="pr-lema">de ' + esc(q.lema) + "</div>";
+    if (q.pista) h += '<div class="pr-pista">' + esc(q.pista) + "</div>";
+    if (q.opciones) h += '<div class="pr-ops">' + q.opciones.map((o, k) => '<button class="pr-op" data-op="' + k + '"><kbd>' + (k + 1) + "</kbd>" + esc(o) + "</button>").join("") + "</div>";
+    else h += '<div class="pr-escribe"><input id="pr-r" class="pr-in grande" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe en latín…"><button class="pr-btn" data-pr="comprobar">Comprobar</button></div><div class="pr-mac">' + "āēīōū".split("").map(c => '<button class="act" data-mac="' + c + '">' + c + "</button>").join("") + '<span class="ref">Cantidades opcionales (+20 si son correctas)</span></div>';
+    h += '<div id="pr-fb"></div></div>';
+    vista.innerHTML = h;
+    const inp = $("#pr-r"); if (inp) inp.focus();
+    juego.t0 = Date.now(); juego.hecho = false;
+    clearInterval(juego.timer);
+    if (cfg.reloj){
+      juego.timer = setInterval(() => { const r = 1 - (Date.now() - juego.t0) / 20000; const b = $("#pr-t"); if (b) b.style.width = Math.max(0, 100 * r) + "%"; if (r <= 0){ clearInterval(juego.timer); responder(null); } }, 100);
+    }
+  }
+  const mult = () => juego.racha >= 6 ? 2 : juego.racha >= 3 ? 1.5 : 1;
+  function responder(valor){
+    if (juego.hecho) return; juego.hecho = true; clearInterval(juego.timer);
+    const q = juego.qs[juego.i];
+    let ok = false, macron = false;
+    if (valor === null) ok = false;
+    else if (q.opciones) ok = q.acepta.includes(valor);
+    else { const v = norm(valor); ok = q.acepta.some(a => norm(a) === v); macron = ok && q.acepta.some(a => conMacron(a) === conMacron(valor)) && /[āēīōū]/.test(q.cor) ; }
+    let gan = 0;
+    if (ok){
+      juego.racha++; juego.mejorRacha = Math.max(juego.mejorRacha, juego.racha);
+      gan = 100 + (macron ? 20 : 0);
+      if (cfg.reloj) gan += Math.round(50 * Math.max(0, 1 - (Date.now() - juego.t0) / 20000));
+      gan = Math.round(gan * mult());
+      juego.pts += gan;
+    } else juego.racha = 0;
+    juego.res.push({q, ok, dada:valor, gan});
+    const dom = leer("gram-pr-dominio", {}); const d = dom[q.tema] || [0, 0]; d[0] += ok ? 1 : 0; d[1]++; dom[q.tema] = d; guardar("gram-pr-dominio", dom);
+    // pintar respuesta
+    vista.querySelectorAll(".pr-op").forEach((b, k) => { const o = q.opciones[k]; b.disabled = true; if (q.acepta.includes(o)) b.classList.add("ok"); else if (o === valor) b.classList.add("ko"); });
+    const inp = $("#pr-r"); if (inp){ inp.disabled = true; inp.classList.add(ok ? "ok" : "ko"); }
+    const fb = $("#pr-fb");
+    fb.innerHTML = '<div class="pr-fb ' + (ok ? "ok" : "ko") + '">' + (ok ? "<b>¡Bien!</b> +" + gan + (macron ? " · cantidades perfectas" : "") + (juego.racha === 3 || juego.racha === 6 ? " · ¡racha de " + juego.racha + "!" : "")
+      : (valor === null ? "<b>Se acabó el tiempo.</b> " : "<b>No.</b> ") + "Era <span class='la'>" + esc(q.cor) + "</span>" + (q.acepta.length > 1 && !q.opciones ? " (también: " + esc([...new Set(q.acepta)].filter(a => a !== q.cor).slice(0, 2).join(", ")) + ")" : "")) +
+      (q.lat || q.cor ? '<span class="pr-donde">' + esc(q.meta.tipo === "v" ? q.meta.modelo + " · " + analisis(q.meta) : lemaDe(q.meta) + " · " + analisis(q.meta)) + "</span>" : "") +
+      '</div><button class="pr-btn" data-pr="siguiente">' + (juego.i + 1 < juego.qs.length ? "Siguiente ↵" : "Ver resultado ↵") + "</button>";
+    const sig = fb.querySelector('[data-pr="siguiente"]'); if (sig) sig.focus();
+    const top = vista.querySelector(".pr-pts b"); if (top) top.textContent = juego.pts;
+  }
+  function final(){
+    const n = juego.res.length, bien = juego.res.filter(r => r.ok).length, pc = Math.round(100 * bien / n);
+    const rango = RANGOS.filter(r => pc >= r[0]).pop();
+    const rec = leer("gram-pr-record", 0), nuevo = juego.pts > rec;
+    if (nuevo) guardar("gram-pr-record", juego.pts);
+    let h = '<div class="pr-final"><div class="pr-rango">' + esc(rango[1]) + '</div><div class="pr-rango-es">' + esc(rango[2]) + "</div>";
+    h += '<div class="pr-stats"><div><b>' + juego.pts + "</b><span>puntos" + (nuevo ? " · ¡récord!" : "") + "</span></div><div><b>" + bien + "/" + n + "</b><span>aciertos (" + pc + " %)</span></div><div><b>" + juego.mejorRacha + "</b><span>mejor racha</span></div></div>";
+    h += '<p class="ref">Código de este reto: <b class="pr-cod">' + esc(juego.cod) + '</b> <button class="act" data-pr="copiar">Copiar</button></p>';
+    h += '<div class="pr-go" style="justify-content:center"><button class="pr-btn" data-pr="otra">Otro reto</button>' + (bien < n ? '<button class="act" data-pr="fallos">Repetir los fallos</button>' : "") + '<button class="act" data-pr="mismo">Repetir este reto</button></div></div>';
+    const fallos = juego.res.filter(r => !r.ok);
+    if (fallos.length){
+      h += '<div class="label">Repasa</div><div class="res-list">' + fallos.map(r => '<button class="res-item" data-ir-celda="' + r.q.celda + '" data-ir-sec="' + r.q.sec + '"><span class="f">' + esc(r.q.lat || r.q.pista) + '</span><span class="d">Correcta: <b class="la">' + esc(r.q.cor) + "</b>" + (r.dada ? " · tu respuesta: " + esc(r.dada) : " · sin respuesta") + " · ver en la tabla →</span></button>").join("") + "</div>";
+    }
+    vista.innerHTML = h;
+    juego.fin = true;
+  }
+  function repetirFallos(){
+    const qs = juego.res.filter(r => !r.ok).map(r => r.q);
+    juego = {qs, i:0, pts:0, racha:0, mejorRacha:0, res:[], cod:juego.cod + "·fallos", timer:null};
+    pintar();
+  }
+  // Eventos (delegados en la vista)
+  vista.addEventListener("click", e => {
+    if (actual !== "practica") return;
+    const t = e.target.closest(".pr-tema"); if (t){ const on = t.getAttribute("aria-pressed") !== "true"; t.setAttribute("aria-pressed", on); cfg.temas = [...vista.querySelectorAll('.pr-tema[aria-pressed="true"]')].map(b => b.dataset.t); guardar("gram-pr-cfg", cfg); return; }
+    const m = e.target.closest(".pr-modo button"); if (m){ cfg.modo = m.dataset.m; m.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === m)); guardar("gram-pr-cfg", cfg); return; }
+    const nn = e.target.closest(".pr-n button"); if (nn){ cfg.n = +nn.dataset.n; nn.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === nn)); guardar("gram-pr-cfg", cfg); return; }
+    const rr = e.target.closest(".pr-reloj button"); if (rr){ cfg.reloj = rr.dataset.r === "1"; rr.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === rr)); guardar("gram-pr-cfg", cfg); return; }
+    const op = e.target.closest(".pr-op"); if (op){ responder(juego.qs[juego.i].opciones[+op.dataset.op]); return; }
+    const mac = e.target.closest("[data-mac]"); if (mac){ const i = $("#pr-r"); if (i && !i.disabled){ const p = i.selectionStart ?? i.value.length; i.value = i.value.slice(0, p) + mac.dataset.mac + i.value.slice(i.selectionEnd ?? p); i.focus(); i.setSelectionRange(p + 1, p + 1); } return; }
+    const ir = e.target.closest("[data-ir-celda]"); if (ir){ mostrar(ir.dataset.irSec, null, ir.dataset.irCelda); return; }
+    const a = e.target.closest("[data-pr]"); if (!a) return;
+    const acc = a.dataset.pr;
+    if (acc === "empezar" || acc === "otra") empezar(cfg, Math.floor(Math.random() * 1679615));
+    else if (acc === "mismo") { const c = leerCodigo(juego.cod); empezar(c.cfg, c.seed); }
+    else if (acc === "codigo"){ const c = leerCodigo($("#pr-cod").value); if (!c) toast("Código no válido"); else empezar(c.cfg, c.seed); }
+    else if (acc === "comprobar") responder($("#pr-r").value);
+    else if (acc === "siguiente"){ juego.i++; if (juego.i < juego.qs.length) pintar(); else final(); }
+    else if (acc === "fallos") repetirFallos();
+    else if (acc === "copiar"){ try { navigator.clipboard.writeText(juego.cod); toast("Código copiado"); } catch(_){ toast(juego.cod); } }
+    else if (acc === "borrar"){ guardar("gram-pr-dominio", {}); guardar("gram-pr-record", 0); vista.innerHTML = inicio(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (actual !== "practica" || !juego || juego.fin || document.activeElement === qEl) return;
+    if (e.key === "Enter"){
+      if (juego.hecho){ if (document.activeElement && document.activeElement.dataset.pr === "siguiente") return; e.preventDefault(); juego.i++; if (juego.i < juego.qs.length) pintar(); else final(); }
+      else if ($("#pr-r") && document.activeElement === $("#pr-r")){ e.preventDefault(); responder($("#pr-r").value); }
+    } else if (/^[1-4]$/.test(e.key) && !juego.hecho && juego.qs[juego.i].opciones && document.activeElement.tagName !== "INPUT"){
+      const o = juego.qs[juego.i].opciones[+e.key - 1]; if (o) responder(o);
+    }
+  });
+  return {inicio:() => { juego = null; return inicio(); }, traduce, analisis, generar, pool};
+})();
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 1800); }
+
+
+function desdeHash(){
+  const [sec, ap] = location.hash.slice(1).split("/");
+  const ok = sec === "practica" || SECCIONES.some(s => s.id === sec);
+  mostrar(ok ? sec : null, ok ? ap : null);
+}
+addEventListener("hashchange", desdeHash);
+desdeHash();
+</script>
+</body>
+</html>
