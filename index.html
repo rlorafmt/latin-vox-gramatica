@@ -154,6 +154,25 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   .field .kbd{display:none}
 }
 /* Diccionario plus */
+.plus-ico{display:inline-block;transform:translateY(-.5px)}
+.plus-pill{display:none;position:absolute;left:46px;top:50%;transform:translateY(-50%);font:600 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 9px;pointer-events:none}
+body.plus .plus-pill{display:block}
+body.plus #q{padding-left:118px;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 10%,transparent),var(--shadow)}
+body.plus .field svg.lupa{color:var(--accent)}
+body.plus header{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 70%,var(--bg)) 0%,color-mix(in srgb,var(--bg) 88%,transparent) 100%)}
+body.plus header::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 30%,transparent))}
+body.plus .mode-plus{background:var(--accent);color:var(--bg);border-color:var(--accent);box-shadow:var(--shadow)}
+.plus-home{padding:26px 0 64px}
+.plus-k{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 11px;margin-bottom:6px}
+.plus-home .chip{font-family:var(--serif);font-size:16px;font-style:italic}
+.plus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.plus-grid div{padding:14px 16px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);border-top:2px solid var(--accent)}
+.plus-grid b{display:block;color:var(--ink);font-weight:500;margin-bottom:3px}
+.plus-grid i{font-family:var(--serif);font-size:15px;color:var(--ink)}
+body.plus .results .box{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+body.plus .an{border-left:3px solid var(--accent);padding:14px 16px 14px 18px}
+body.plus .an + .an{border-left-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+body.plus .section-h{color:var(--accent)}
 .mode-plus{color:var(--accent)}
 .mode-plus[aria-pressed="true"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 .an{padding:12px 14px}
@@ -189,6 +208,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
     <div class="search">
       <div class="field">
         <svg class="lupa" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="plus-pill" aria-hidden="true">✦ Plus</span>
         <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Busca en latín o en español…" aria-label="Buscar">
         <span class="kbd">/</span>
         <button id="clear" aria-label="Borrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -197,7 +217,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
         <button class="mode" data-m="all" aria-pressed="true">Todo</button>
         <button class="mode" data-m="lat" aria-pressed="false">Latín → español</button>
         <button class="mode" data-m="esp" aria-pressed="false">Español → latín</button>
-        <button class="mode mode-plus" data-m="plus" aria-pressed="false" title="Escribe una forma declinada o conjugada y te digo caso, tiempo, persona…">Plus · analizar forma</button>
+        <button class="mode mode-plus" data-m="plus" aria-pressed="false" title="Escribe una forma declinada o conjugada y te digo caso, tiempo, persona…"><span class="plus-ico" aria-hidden="true">✦</span> Plus · analizar forma</button>
         <span class="count" id="count"></span>
       </div>
     </div>
@@ -220,6 +240,22 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
       <div><b>Sin tildes ni cantidades:</b> <i>uirtus</i> = <i>virtus</i>, <i>ius</i> = <i>jus</i></div>
       <div><b>Gramática:</b> abre una voz y pulsa «Declinación» o «Conjugación»</div>
       <div><b>Plus:</b> escribe una forma (<i>rosārum</i>, <i>dūxerant</i>) y te digo caso, tiempo y persona</div>
+    </div>
+  </section>
+  <section class="plus-home" id="plusHome" hidden>
+    <div class="plus-hero">
+      <div class="plus-k">✦ Diccionario plus · analizador de formas</div>
+      <h1 class="hero">De la forma <i>al lema</i>.</h1>
+      <p class="sub">Escribe cualquier palabra tal como aparece en un texto, declinada o conjugada, y te digo de qué voz viene y qué es: caso, número y género, o persona, tiempo, modo y voz. Sin tildes ni cantidades.</p>
+    </div>
+    <div class="label">Prueba con</div>
+    <div class="chips" id="plusEj"></div>
+    <div class="label">Qué reconoce</div>
+    <div class="plus-grid">
+      <div><b>Nombres y adjetivos</b>Las cinco declinaciones; comparativos, superlativos y adverbios en <i>-ē</i> e <i>-iter</i>.</div>
+      <div><b>Verbos</b>Todas las personas, tiempos, modos y voces; imperativo presente y futuro; deponentes e irregulares.</div>
+      <div><b>Formas nominales</b>Los seis infinitivos, los participios, el gerundio, el gerundivo y el supino.</div>
+      <div><b>Construcciones</b>Perfectos pasivos, perifrásticas activa y pasiva, perfectos contractos (<i>amāstī</i>, <i>audiī</i>) y las enclíticas <i>-que</i>, <i>-ne</i>, <i>-ve</i>.</div>
     </div>
   </section>
   <section class="results" id="results" hidden></section>
@@ -483,6 +519,8 @@ const PF = ["ī","istī","it","imus","istis","ērunt"], PLQ = ["eram","erās","e
 const SPF = ["erim","erīs","erit","erīmus","erītis","erint"], SPLQ = ["issem","issēs","isset","issēmus","issētis","issent"];
 const SUM = {pi:["sum","es","est","sumus","estis","sunt"], ii:["eram","erās","erat","erāmus","erātis","erant"], fi:["erō","eris","erit","erimus","eritis","erunt"], ps:["sim","sīs","sit","sīmus","sītis","sint"], is:["essem","essēs","esset","essēmus","essētis","essent"]};
 const map = (a, f) => a.map(f);
+// Imperativo futuro: vocal ante -tō / -tor y ante -ntō / -ntor
+const IMPF = {"1":["ā","a"], "2":["ē","e"], "3":["i","u"], "3io":["i","iu"], "4":["ī","iu"]};
 function compuesto(sp, aux){ return map(aux, (x, i) => sp + (i < 3 ? "us " : "ī ") + x); }
 
 function conjugar(e){
@@ -507,7 +545,9 @@ function conjugar(e){
     act.push({t:"Subjuntivo", ts:[
       ["Presente", map(D.sp, x => ps + x)], ["Pret. imperfecto", map(["em","ēs","et","ēmus","ētis","ent"], x => ps + D.inf.slice(0, -1) + x)],
       ["Pret. perfecto", pf ? map(SPF, x => pf + x) : null], ["Pret. pluscuamperfecto", pf ? map(SPLQ, x => pf + x) : null]]});
-    act.push({t:"Imperativo", ts:[["Presente", [null, imv, null, null, ps + D.imp[1], null]]]});
+    const [fa, fb] = IMPF[m.c];
+    act.push({t:"Imperativo", ts:[["Presente", [null, imv, null, null, ps + D.imp[1], null]],
+      ["Futuro", [null, ps + fa + "tō", ps + fa + "tō", null, ps + fa + "tōte", ps + fb + "ntō"]]]});
   }
   // Pasiva (o deponente)
   if (m.tr || m.dep){
@@ -518,7 +558,9 @@ function conjugar(e){
     pas.push({t:"Subjuntivo", ts:[
       ["Presente", map(D.spp, x => ps + x)], ["Pret. imperfecto", map(sub, x => ps + x)],
       ["Pret. perfecto", sp ? compuesto(sp, SUM.ps) : null], ["Pret. pluscuamperfecto", sp ? compuesto(sp, SUM.is) : null]]});
-    if (m.dep) pas.push({t:"Imperativo", ts:[["Presente", [null, ps + D.impp[0], null, null, ps + D.impp[1], null]]]});
+    const [fa, fb] = IMPF[m.c];
+    pas.push({t:"Imperativo", ts:[["Presente", [null, ps + D.impp[0], null, null, ps + D.impp[1], null]],
+      ["Futuro", [null, ps + fa + "tor", ps + fa + "tor", null, null, ps + fb + "ntor"]]]});
   }
   // Formas nominales
   const infP = ps + D.ip;
@@ -528,7 +570,7 @@ function conjugar(e){
   } else {
     nom.push(["Infinitivo presente", infP]); if (sp) nom.push(["Infinitivo perfecto", sp + "um esse"]);
   }
-  if (sp) nom.push(["Infinitivo futuro", sp + "ūrum esse"]);
+  if (sp) nom.push(["Infinitivo futuro", sp + "ūrum esse" + (m.tr && !m.dep ? " · pas. " + sp + "um īrī" : "")]);
   // Vocal larga ante -ns (amāns), breve ante -nt- y -nd- (amantis, amandī)
   const ptL = D.pt.replace(/[ae]$/, v => v === "a" ? "ā" : "ē"), ptB = D.pt.replace("ā", "a");
   nom.push(["Participio presente", ps + ptL + "ns, " + ps + ptB + "ntis"]);
@@ -551,13 +593,13 @@ function irregular(e){
   const m = e.m, pre = m.pre || "", L = plain(e.lema).toLowerCase();
   const P = (arr) => arr.map(x => x == null ? null : (pre === "pro" && /^e/.test(x) ? "prod" : pre) + x);
   const T = {
-    sum:   {pi:SUM.pi, ii:SUM.ii, fi:SUM.fi, ps:SUM.ps, is:SUM.is, pf:"fu", inf:"esse", imp:["es","este"], fut:"futūrus, -a, -um", sp:null},
+    sum:   {pi:SUM.pi, ii:SUM.ii, fi:SUM.fi, ps:SUM.ps, is:SUM.is, pf:"fu", inf:"esse", imp:["es","este"], impf:["estō","estōte","suntō"], fut:"futūrus, -a, -um", infut:"futūrum esse / @fore", sp:null},
     possum:{pi:["possum","potes","potest","possumus","potestis","possunt"], ii:["poteram","poterās","poterat","poterāmus","poterātis","poterant"], fi:["poterō","poteris","poterit","poterimus","poteritis","poterunt"], ps:["possim","possīs","possit","possīmus","possītis","possint"], is:["possem","possēs","posset","possēmus","possētis","possent"], pf:"potu", inf:"posse"},
-    eo:    {pi:["eō","īs","it","īmus","ītis","eunt"], ii:["ībam","ībās","ībat","ībāmus","ībātis","ībant"], fi:["ībō","ībis","ībit","ībimus","ībitis","ībunt"], ps:["eam","eās","eat","eāmus","eātis","eant"], is:["īrem","īrēs","īret","īrēmus","īrētis","īrent"], pfx:["iī","iistī / īstī","iit","iimus","iistis / īstis","iērunt"], pf:"i", inf:"īre", imp:["ī","īte"], ptc:"iēns, @euntis", ger:"eundī", sup:"itum"},
-    fero:  {pi:["ferō","fers","fert","ferimus","fertis","ferunt"], ii:["ferēbam","ferēbās","ferēbat","ferēbāmus","ferēbātis","ferēbant"], fi:["feram","ferēs","feret","ferēmus","ferētis","ferent"], ps:["feram","ferās","ferat","ferāmus","ferātis","ferant"], is:["ferrem","ferrēs","ferret","ferrēmus","ferrētis","ferrent"], pf:"tul", inf:"ferre", imp:["fer","ferte"], ptc:"ferēns, ferentis", ger:"ferendī", sp:"lāt",
+    eo:    {pi:["eō","īs","it","īmus","ītis","eunt"], ii:["ībam","ībās","ībat","ībāmus","ībātis","ībant"], fi:["ībō","ībis","ībit","ībimus","ībitis","ībunt"], ps:["eam","eās","eat","eāmus","eātis","eant"], is:["īrem","īrēs","īret","īrēmus","īrētis","īrent"], pfx:["iī","iistī / īstī","iit","iimus","iistis / īstis","iērunt"], pf:"i", inf:"īre", imp:["ī","īte"], impf:["ītō","ītōte","euntō"], ptc:"iēns, @euntis", ger:"eundī", sup:"itum", fut:"itūrus, -a, -um", infut:"itūrum esse"},
+    fero:  {pi:["ferō","fers","fert","ferimus","fertis","ferunt"], ii:["ferēbam","ferēbās","ferēbat","ferēbāmus","ferēbātis","ferēbant"], fi:["feram","ferēs","feret","ferēmus","ferētis","ferent"], ps:["feram","ferās","ferat","ferāmus","ferātis","ferant"], is:["ferrem","ferrēs","ferret","ferrēmus","ferrētis","ferrent"], pf:"tul", inf:"ferre", imp:["fer","ferte"], impf:["fertō","fertōte","feruntō"], ptc:"ferēns, ferentis", ger:"ferendī", sp:"lāt",
             pp:["feror","ferris","fertur","ferimur","feriminī","feruntur"], ip:["ferēbar","ferēbāris","ferēbātur","ferēbāmur","ferēbāminī","ferēbantur"], fp:["ferar","ferēris","ferētur","ferēmur","ferēminī","ferentur"], psp:["ferar","ferāris","ferātur","ferāmur","ferāminī","ferantur"], isp:["ferrer","ferrēris","ferrētur","ferrēmur","ferrēminī","ferrentur"], infp:"ferrī"},
     volo:  {pi:["volō","vīs","vult","volumus","vultis","volunt"], ii:["volēbam","volēbās","volēbat","volēbāmus","volēbātis","volēbant"], fi:["volam","volēs","volet","volēmus","volētis","volent"], ps:["velim","velīs","velit","velīmus","velītis","velint"], is:["vellem","vellēs","vellet","vellēmus","vellētis","vellent"], pf:"volu", inf:"velle", ptc:"volēns, volentis"},
-    nolo:  {pi:["nōlō","nōn vīs","nōn vult","nōlumus","nōn vultis","nōlunt"], ii:["nōlēbam","nōlēbās","nōlēbat","nōlēbāmus","nōlēbātis","nōlēbant"], fi:["nōlam","nōlēs","nōlet","nōlēmus","nōlētis","nōlent"], ps:["nōlim","nōlīs","nōlit","nōlīmus","nōlītis","nōlint"], is:["nōllem","nōllēs","nōllet","nōllēmus","nōllētis","nōllent"], pf:"nōlu", inf:"nōlle", imp:["nōlī","nōlīte"], ptc:"nōlēns, nōlentis"},
+    nolo:  {pi:["nōlō","nōn vīs","nōn vult","nōlumus","nōn vultis","nōlunt"], ii:["nōlēbam","nōlēbās","nōlēbat","nōlēbāmus","nōlēbātis","nōlēbant"], fi:["nōlam","nōlēs","nōlet","nōlēmus","nōlētis","nōlent"], ps:["nōlim","nōlīs","nōlit","nōlīmus","nōlītis","nōlint"], is:["nōllem","nōllēs","nōllet","nōllēmus","nōllētis","nōllent"], pf:"nōlu", inf:"nōlle", imp:["nōlī","nōlīte"], impf:["nōlītō","nōlītōte","nōluntō"], ptc:"nōlēns, nōlentis"},
     malo:  {pi:["mālō","māvīs","māvult","mālumus","māvultis","mālunt"], ii:["mālēbam","mālēbās","mālēbat","mālēbāmus","mālēbātis","mālēbant"], fi:["mālam","mālēs","mālet","mālēmus","mālētis","mālent"], ps:["mālim","mālīs","mālit","mālīmus","mālītis","mālint"], is:["māllem","māllēs","māllet","māllēmus","māllētis","māllent"], pf:"mālu", inf:"mālle"},
     fio:   {pi:["fīō","fīs","fit","fīmus","fītis","fīunt"], ii:["fīēbam","fīēbās","fīēbat","fīēbāmus","fīēbātis","fīēbant"], fi:["fīam","fīēs","fīet","fīēmus","fīētis","fīent"], ps:["fīam","fīās","fīat","fīāmus","fīātis","fīant"], is:["fierem","fierēs","fieret","fierēmus","fierētis","fierent"], pfP:"fact", inf:"fierī"},
   }[m.irr];
@@ -568,7 +610,9 @@ function irregular(e){
   const act = [{t:"Indicativo", ts:[["Presente", P(T.pi)], ["Pret. imperfecto", P(T.ii)], ["Futuro imperfecto", P(T.fi)],
       ["Pret. perfecto", T.pfP ? compuesto(T.pfP, SUM.pi) : pfForms], ["Pret. pluscuamperfecto", T.pfP ? compuesto(T.pfP, SUM.ii) : pf ? PLQ.map(x => pf + x) : null], ["Futuro perfecto", T.pfP ? compuesto(T.pfP, SUM.fi) : pf ? FPF.map(x => pf + x) : null]]},
     {t:"Subjuntivo", ts:[["Presente", P(T.ps)], ["Pret. imperfecto", P(T.is)], ["Pret. perfecto", T.pfP ? compuesto(T.pfP, SUM.ps) : pf ? SPF.map(x => pf + x) : null], ["Pret. pluscuamperfecto", T.pfP ? compuesto(T.pfP, SUM.is) : pf ? SPLQ.map(x => pf + x) : null]]}];
-  if (T.imp) act.push({t:"Imperativo", ts:[["Presente", [null, pre + T.imp[0], null, null, pre + T.imp[1], null]]]});
+  if (T.imp){ const ts = [["Presente", [null, pre + T.imp[0], null, null, pre + T.imp[1], null]]];
+    if (T.impf) ts.push(["Futuro", P([null, T.impf[0], T.impf[0], null, T.impf[1], T.impf[2]])]);
+    act.push({t:"Imperativo", ts}); }
   const pas = [];
   if (T.pp && m.tr){
     pas.push({t:"Indicativo", ts:[["Presente", P(T.pp)], ["Pret. imperfecto", P(T.ip)], ["Futuro imperfecto", P(T.fp)], ["Pret. perfecto", sp ? compuesto(sp, SUM.pi) : null], ["Pret. pluscuamperfecto", sp ? compuesto(sp, SUM.ii) : null], ["Futuro perfecto", sp ? compuesto(sp, SUM.fi) : null]]});
@@ -576,7 +620,10 @@ function irregular(e){
   }
   const nom = [["Infinitivo presente", pre + T.inf + (T.infp && m.tr ? " · pas. " + pre + T.infp : "")]];
   if (pf) nom.push(["Infinitivo perfecto", (T.pfx ? pre + "īsse" : pf + "isse")]);
+  if (T.infut) nom.push(["Infinitivo futuro", pre + T.infut.replace("@", pre)]);
+  if (sp && m.irr === "fero") nom.push(["Infinitivo futuro", sp + "ūrum esse" + (m.tr ? " · pas. " + sp + "um īrī" : "")]);
   if (T.fut) nom.push(["Participio futuro", pre + T.fut]);
+  if (sp && m.irr === "fero") nom.push(["Participio futuro", sp + "ūrus, -a, -um"]);
   if (T.ptc) nom.push(["Participio presente", pre + T.ptc.replace("@", pre)]);
   if (T.sup) nom.push(["Supino", pre + T.sup]);
   if (sp) nom.push(["Participio perfecto", sp + "us, -a, -um"]), nom.push(["Supino", sp + "um"]);
@@ -691,9 +738,11 @@ function formasDe(e){
       const voz = {act:"voz activa", pas: c.dep ? "voz pasiva (deponente: sentido activo)" : "voz pasiva"};
       for (const [vk, bloques] of [["act", c.act], ["pas", c.pas]]) for (const g of bloques) for (const [tn, fs] of g.ts){ if (!fs) continue;
         fs.forEach((x, i) => { if (x == null) return;
-          const tiempo = g.t === "Imperativo" ? "del imperativo presente" : "del " + tn.toLowerCase().replace("pret. ", "pretérito ") + " de " + g.t.toLowerCase();
+          const tiempo = g.t === "Imperativo" ? "del imperativo " + tn.toLowerCase() : "del " + tn.toLowerCase().replace("pret. ", "pretérito ") + " de " + g.t.toLowerCase();
           const desc = PERSL[i] + " " + tiempo + ", " + voz[vk];
           for (const v of variantes(x)){ add(v, desc);
+            for (const c2 of contractas(v)) add(c2, desc + " (forma contracta)");
+            if (g.t === "Indicativo" && tn === "Pret. perfecto" && /ērunt$/.test(v)) add(v.replace(/ērunt$/, "ēre"), desc + " (variante en -ēre)");
             const mm = v.match(/^(\S+)(us|ī) (\S+)$/);   // perfectos pasivos: el participio concierta con el sujeto
             if (mm && AUX.has(mm[3])) for (const [t, gn] of mm[2] === "us" ? [["a","fem."],["um","neutro"]] : [["ae","fem."],["a","neutro"]]) add(mm[1] + t + " " + mm[3], desc + " (sujeto " + gn + ")");
           } });
@@ -707,18 +756,56 @@ function formasDe(e){
           else if ((r = txt.match(/^(\S+ns), (\S+)is$/))) tabla(d3(r[1], r[2]), nombre);
           else if ((r = txt.match(/^(\S+nd)ī(,.*)?$/))){ const s = r[1]; add(s + "ī", nombre + ", genitivo"); add(s + "ō", nombre + ", dativo o ablativo"); add(s + "um", nombre + ", acusativo (con preposición)"); }
           else if (/^supino/.test(nombre)) txt.split(", ").forEach(f => add(f, nombre + (/ū$/.test(f) ? " en -ū (con adjetivos: «de…»)" : " en -um (finalidad, con verbos de movimiento)")));
-          else txt.split(", ").forEach(f => add(f, nombre));
+          else txt.split(", ").forEach(f => { add(f, nombre); for (const c2 of contractas(f)) add(c2, nombre + " (forma contracta)"); });
         });
       }
     }
   }
   PMEMO.set(e.i, o); return o;
 }
-function buscarForma(lk){
+// Perfectos contractos: portāstī, portārunt, audiī, audīsse…
+function contractas(f){
+  const o = [];
+  const a = f.replace(/([āēō])v(?:i(s)|e(r)|ē(r))/, "$1$2$3$4"); if (a !== f) o.push(a);
+  const b = f.replace(/īv(?=[iīeē])/, "i"); if (b !== f) o.push(b);
+  const c = f.replace(/īvis/, "īs"); if (c !== f) o.push(c);
+  return o;
+}
+// Formas de varias palabras (perifrásticas, infinitivos compuestos en fem./pl.): solo si lo escrito lleva espacio
+const PMEMO2 = new Map();
+const AUXT = [["presente de indicativo", SUM.pi], ["pretérito imperfecto de indicativo", SUM.ii], ["futuro imperfecto de indicativo", SUM.fi],
+  ["pretérito perfecto de indicativo", ["fuī","fuistī","fuit","fuimus","fuistis","fuērunt"]], ["pretérito pluscuamperfecto de indicativo", ["fueram","fuerās","fuerat","fuerāmus","fuerātis","fuerant"]],
+  ["futuro perfecto de indicativo", ["fuerō","fueris","fuerit","fuerimus","fueritis","fuerint"]], ["presente de subjuntivo", SUM.ps], ["pretérito imperfecto de subjuntivo", SUM.is]];
+const TERM = [["us","a","um"], ["ī","ae","a"]], ACU = [["um","am","um"], ["ōs","ās","a"]];
+function formasMulti(e){
+  if (PMEMO2.has(e.i)) return PMEMO2.get(e.i);
+  const o = [], c = e.m.p === "v" ? conjugar(e) : null;
+  const add = (f, pre) => o.push({f, k: latKey(f), pre, caso: null, num: null, gen: null});
+  if (c){
+    const busca = re => { for (const [, b] of c.nom){ const r = b.match(re); if (r) return r[1]; } return null; };
+    const fut = busca(/(?:^|· pas\. |, )(\S+)ūrus, -a, -um/), ger = c.dep || e.m.tr ? busca(/^(\S+nd)us, -a, -um/) : null, gerI = busca(/^(\S+nd)ī/);
+    const perif = (base, nombre) => AUXT.forEach(([tn, aux]) => aux.forEach((x, i) => TERM[i < 3 ? 0 : 1].forEach((t, g) =>
+      add(base + t + " " + x, nombre + ": " + PERSL[i] + " del " + tn + " (" + GEN3[g] + ")"))));
+    if (fut) perif(fut + "ūr", "Perifrástica activa (intención, «ir a…»)");
+    if (ger) perif(ger, "Perifrástica pasiva (obligación, «deber ser…»)");
+    else if (gerI) ["est","erat","erit","fuit","sit","esset"].forEach(x => add(gerI + "um " + x, "Perifrástica pasiva impersonal («hay que…»), con " + x));
+    // Infinitivos compuestos, que conciertan con el sujeto en acusativo
+    const inf = (base, nombre) => ACU.forEach((ts, n) => ts.forEach((t, g) => (n === 0 && t === "um") || add(base + t + " esse", nombre + " (" + GEN3[g] + " " + (n ? "pl." : "sg.") + ")")));
+    for (const [a, b] of c.nom){
+      if (/^Infinitivo perfecto/.test(a)){ const r = b.match(/(\S+)um esse/); if (r) inf(r[1], c.dep ? "Infinitivo perfecto" : "Infinitivo perfecto pasivo"); }
+      if (/^Infinitivo futuro/.test(a)){ const r = b.match(/(\S+ūr)um esse/); if (r) inf(r[1], "Infinitivo futuro activo"); }
+    }
+    if (ger) inf(ger, "Infinitivo de la perifrástica pasiva");
+  }
+  PMEMO2.set(e.i, o); return o;
+}
+function buscarForma(lk, multi){
   idxPlus();
   const cands = new Set(PSIEMPRE); if (lk.length >= 3) for (const e of PIDX.get(lk.slice(0, 3)) || []) cands.add(e);
   const out = [];
-  for (const e of cands){ const hits = formasDe(e).filter(x => x.k === lk); if (hits.length) out.push({e, hits}); }
+  for (const e of cands){ const hits = formasDe(e).filter(x => x.k === lk);
+    if (multi && e.m.p === "v") for (const x of formasMulti(e)) if (x.k === lk && !hits.some(h => h.k === lk && h.pre === x.pre)) hits.push(x);
+    if (hits.length) out.push({e, hits}); }
   const peso = r => (r.e.m.dud ? 4 : 0) + (r.e.tipo === 1 ? 2 : 0) + (r.hits.every(x => x.pre && !/persona/.test(x.pre)) ? 1 : 0);
   out.sort((a, b) => peso(a) - peso(b) || a.e.i - b.e.i);
   for (const e of DICT) if (e.k === lk && !tienePar(e)) out.push({e, hits: []});   // adverbios, preposiciones, conjunciones…
@@ -726,9 +813,10 @@ function buscarForma(lk){
 }
 function analizar(q){
   const lk = latKey(q); if (!lk) return {res: [], encl: ""};
-  let res = buscarForma(lk), encl = "";
+  const multi = /\S\s+\S/.test(q.trim());
+  let res = buscarForma(lk, multi), encl = "";
   if (!res.length) for (const [s, n] of [["que", "-que (enclítica copulativa: «y»)"], ["ne", "-ne (enclítica interrogativa)"], ["ve", "-ve (enclítica disyuntiva: «o»)"]])
-    if (lk.length > s.length + 2 && lk.endsWith(s)){ const r = buscarForma(lk.slice(0, -s.length)); if (r.length){ res = r; encl = n; break; } }
+    if (lk.length > s.length + 2 && lk.endsWith(s)){ const r = buscarForma(lk.slice(0, -s.length), multi); if (r.length){ res = r; encl = n; break; } }
   return {res, encl};
 }
 // Agrupa: una línea por análisis; los géneros con el mismo caso y número van juntos.
@@ -823,8 +911,9 @@ function setSel(idx, scroll = true){
 }
 
 // --- vistas ---
-function showHome(){ homeEl.hidden = false; resEl.hidden = true; countEl.textContent = ""; document.body.classList.remove("has-q"); }
-function showResults(){ homeEl.hidden = true; resEl.hidden = false; }
+const plusHome = $("#plusHome");
+function showHome(){ const p = mode === "plus"; homeEl.hidden = p; plusHome.hidden = !p; resEl.hidden = true; countEl.textContent = ""; document.body.classList.remove("has-q"); }
+function showResults(){ homeEl.hidden = true; plusHome.hidden = true; resEl.hidden = false; }
 
 let timer;
 function run(push = true){
@@ -856,11 +945,11 @@ $("#clear").onclick = () => { qEl.value = ""; run(); qEl.focus(); };
 $("#home").onclick = () => { qEl.value = ""; run(); qEl.focus(); };
 const PH = qEl.placeholder;
 function ponMode(m){ mode = m; document.querySelectorAll(".mode").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m));
-  qEl.placeholder = m === "plus" ? "Escribe una forma: rosārum, dūxerant, amātae sunt…" : PH; }
+  qEl.placeholder = m === "plus" ? "Escribe una forma: rosārum, dūxerant…" : PH;
+  document.body.classList.toggle("plus", m === "plus"); }
 document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
   ponMode(b.dataset.m);
-  document.querySelectorAll(".mode").forEach(x => x.setAttribute("aria-pressed", x === b));
-  if (qEl.value.trim()) run(); qEl.focus();
+  run(); qEl.focus();
 });
 resEl.addEventListener("click", ev => {
   if (ev.target.closest("[data-plus]")){ ponMode("plus"); run(); return; }
@@ -917,6 +1006,11 @@ $("#rnd").onclick = () => {
   run();
   const idx = list.indexOf(e); if (idx >= 0) openIdx(idx, false);
 };
+
+// Portada del Plus: ejemplos que se pueden pulsar
+const PLUS_EJ = ["rosārum","rēgibus","dūxerant","amātae sunt","portātum īrī","hortātus","laudandī","audītō","portātūrus erat","dēlenda est","eunt","melior","amāstī","senātusque"];
+$("#plusEj").innerHTML = PLUS_EJ.map(w => '<button class="chip" data-w="' + esc(w) + '">' + esc(w) + "</button>").join("");
+$("#plusEj").onclick = ev => { const b = ev.target.closest("button"); if (!b) return; qEl.value = b.dataset.w; run(); };
 
 // Inicio: abecedario y láminas
 const letters = "ABCDEFGHIKLMNOPQRSTUVXZ".split("");

@@ -153,6 +153,23 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   .senses{font-size:17px}
   .field .kbd{display:none}
 }
+/* Diccionario plus */
+.mode-plus{color:var(--accent)}
+.mode-plus[aria-pressed="true"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.an{padding:12px 14px}
+.an + .an{border-top:1px solid var(--line)}
+.an .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.an-lema{border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.an-lema:hover{color:var(--accent)}
+.an-l{list-style:none;margin:6px 0 4px;padding:0}
+.an-l li{display:grid;grid-template-columns:minmax(90px,max-content) 1fr;gap:2px 14px;padding:2px 0;font-size:14px}
+.an-f{font-family:var(--serif);font-size:17px;color:var(--accent);font-weight:500}
+.an-d{color:var(--ink);align-self:center}
+.an .snip{white-space:normal}
+.an-aviso{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--accent-soft);font-size:14px;line-height:1.7}
+.an-aviso b{font-family:var(--serif);font-size:16px;font-weight:500}
+.an-nota{font-size:12.5px;color:var(--faint);margin:10px 4px}
+@media (max-width:520px){.an-l li{grid-template-columns:1fr;gap:0}.an-l li + li{margin-top:4px}}
 
 /* — Propio de la gramática — */
 .wrap.ancho{max-width:980px}
@@ -458,7 +475,7 @@ const SECCIONES = [
       {h:"3.ª declinación: -iter / -ter", filas:[["valiente","fortis","fortis","fortiter (valientemente)"],["feliz","fēlīx","fēlīcis","fēlīciter (felizmente)"],["sagaz","prūdēns","prūdentis","prūdenter (sagazmente)"]]}]}},
     {nota:"Se parte del tema del genitivo: los de la 1.ª y 2.ª añaden <i>-ē</i>; los de la 3.ª, <i>-iter</i>, y los temas en <i>-nt-</i>, solo <i>-er</i>."}]}
 ]},
-{id:"verbos", t:"Verbos", h:"Los <i>verbos</i> regulares", sub:"Las cuatro conjugaciones y la mixta, en indicativo y subjuntivo, activa y pasiva.", sub2:[["v-ia","Indicativo activo"],["v-ip","Indicativo pasivo"],["v-sa","Subjuntivo activo"],["v-sp","Subjuntivo pasivo"]], aps:[
+{id:"verbos", t:"Verbos", h:"Los <i>verbos</i> regulares", sub:"Las cuatro conjugaciones y la mixta, en indicativo y subjuntivo, activa y pasiva, los infinitivos, los participios, el gerundio, el gerundivo y la perifrástica.", sub2:[["v-ia","Indicativo activo"],["v-ip","Indicativo pasivo"],["v-sa","Subjuntivo activo"],["v-sp","Subjuntivo pasivo"],["v-inf","Infinitivos"],["v-part","Participios"],["v-ger","Gerundio y gerundivo"],["v-perif","Perifrástica"]], aps:[
   {id:"v-ia", n:"7b", t:"Indicativo activo", mod:"<b>portō</b> «llevo» · <b>doceō</b> «enseño» · <b>trahō</b> «arrastro, tiro de» · <b>audiō</b> «oigo» · <b>capiō</b> «cojo, capturo»", b:[
     {verbo:{des:true, tiempos:[
       tiempo("Presente", [P("port","ō ās at āmus ātis ant"), P("doc","eō ēs et ēmus ētis ent"), ["trahō","trahis","trahit","trahimus","trahitis^1","trahunt"], P("aud","iō īs it īmus ītis iunt"), ["~capiō","capis","capit","capimus","capitis","~capiunt"]]),
@@ -509,7 +526,114 @@ const SECCIONES = [
     {verbo:{des:false, tiempos:[
       tiempo("Pretérito perfecto", PERIF(PP, ["sim","sīs","sit"], ["sīmus","sītis","sint"])),
       tiempo("Pretérito pluscuamperfecto", PERIF(PP, ["essem","essēs","esset"], ["essēmus","essētis","essent"]))]}},
-    {nota:"La 2.ª persona del singular del presente y del imperfecto de subjuntivo pasivo termina a veces en <i>-re</i> en lugar de <i>-ris</i>."}]}
+    {nota:"La 2.ª persona del singular del presente y del imperfecto de subjuntivo pasivo termina a veces en <i>-re</i> en lugar de <i>-ris</i>."}]},
+  {id:"v-inf", n:"·", t:"Infinitivos", b:[
+    {txt:"El latín tiene <b>seis infinitivos</b>: presente, perfecto y futuro, en activa y en pasiva. No indican un momento fijo, sino una relación con el verbo principal: el presente, una acción <b>simultánea</b>; el perfecto, <b>anterior</b>; el futuro, <b>posterior</b>."},
+    {tabla:{cols:[["Cómo se forma",""],["Ejemplo",""]], plano:true, des:false, grupos:[
+      {h:"Activa", filas:[
+        ["Presente","tema de presente + -re (3.er término del enunciado)","portāre «llevar»"],
+        ["Perfecto","tema de perfecto + -isse","portāvisse «haber llevado»"],
+        ["Futuro","participio futuro (-ūrus, -a, -um) + esse","portātūrum esse «que llevará»"]]},
+      {h:"Pasiva", filas:[
+        ["Presente","-re → -rī; en la 3.ª y la mixta, -ere → -ī","portārī «ser llevado»"],
+        ["Perfecto","participio perfecto (-tus, -a, -um) + esse","portātum esse «haber sido llevado»"],
+        ["Futuro","supino en -um + īrī (invariable)","portātum īrī «que será llevado»"]]}]}},
+    {tabla:{cols:[["portō","1.ª"],["doceō","2.ª"],["trahō","3.ª"],["audiō","4.ª"],["capiō","mixta"]], plano:true, des:false, grupos:[
+      {h:"Activa", filas:[
+        ["Presente","portāre","docēre","trahere","audīre","capere"],
+        ["Perfecto","portāvisse","docuisse","trāxisse","audīvisse","cēpisse"],
+        ["Futuro","portātūrum esse","doctūrum esse","tractūrum esse","audītūrum esse","captūrum esse"]]},
+      {h:"Pasiva", filas:[
+        ["Presente","portārī","docērī","trahī","audīrī","capī"],
+        ["Perfecto","portātum esse","doctum esse","tractum esse","audītum esse","captum esse"],
+        ["Futuro","portātum īrī","doctum īrī","tractum īrī","audītum īrī","captum īrī"]]}]}},
+    {nota:"Los infinitivos con participio (<i>portātūrum esse, portātum esse</i>) <b>conciertan</b> con su sujeto, que va en acusativo: <span class='la'>portātūram esse</span> (fem. sg.), <span class='la'>portātōs esse</span> (masc. pl.), <span class='la'>portāta esse</span> (n. pl.). El futuro pasivo no cambia nunca: <i>portātum</i> es aquí el supino. Con frecuencia se omite <i>esse</i>: <span class='la'>dīxit sē ventūrum</span> «dijo que vendría»."},
+    {txt:"<b>Ejemplo:</b> la misma frase con los seis infinitivos, en oración de infinitivo (sujeto en acusativo) tras <i>dīcit</i> «dice»:"},
+    {det:true, lista:[
+      ["dīcit servum epistulam portāre.","Dice que el esclavo <b>lleva</b> la carta. <i>(simultánea)</i>"],
+      ["dīcit servum epistulam portāvisse.","Dice que el esclavo <b>llevó / ha llevado</b> la carta. <i>(anterior)</i>"],
+      ["dīcit servum epistulam portātūrum esse.","Dice que el esclavo <b>llevará</b> la carta. <i>(posterior; portātūrum concierta con servum)</i>"],
+      ["dīcit epistulam ā servō portārī.","Dice que la carta <b>es llevada</b> por el esclavo."],
+      ["dīcit epistulam ā servō portātam esse.","Dice que la carta <b>ha sido llevada</b> por el esclavo. <i>(portātam, fem., como epistulam)</i>"],
+      ["dīcit epistulam ā servō portātum īrī.","Dice que la carta <b>será llevada</b> por el esclavo. <i>(portātum no cambia)</i>"]]},
+    {nota:"Con el verbo principal en pasado cambia la traducción, no el infinitivo: <span class='la'>dīxit servum epistulam portāre</span> «dijo que el esclavo <b>llevaba</b> la carta»; <span class='la'>… portāvisse</span> «que <b>había llevado</b>»; <span class='la'>… portātūrum esse</span> «que <b>llevaría</b>»."},
+    {nota:"<b>Deponentes</b> (forma pasiva, sentido activo): <span class='la'>hortārī</span> «exhortar», <span class='la'>hortātum esse</span> «haber exhortado», <span class='la'>hortātūrum esse</span> «que exhortará» (el futuro tiene forma activa). <b>Irregulares:</b> <span class='la'>esse, fuisse, futūrum esse</span> o <span class='la'>fore</span>; <span class='la'>posse, potuisse</span>; <span class='la'>īre, īsse</span>; <span class='la'>velle, voluisse</span>; <span class='la'>ferre, tulisse, lātūrum esse</span> y en pasiva <span class='la'>ferrī, lātum esse, lātum īrī</span>; <span class='la'>fierī, factum esse</span>."}]},
+  {id:"v-part", n:"·", t:"Participios", b:[
+    {txt:"Siguiendo el mismo esquema que los infinitivos habría <b>seis participios</b>, pero el latín solo tiene <b>cuatro</b>: faltan el perfecto activo y el presente pasivo. Son adjetivos verbales: conciertan en género, número y caso con el nombre al que se refieren."},
+    {tabla:{cols:[["Cómo se forma",""],["Ejemplo",""]], plano:true, des:false, grupos:[
+      {h:"Activa", filas:[
+        ["Presente","tema de presente + -ns, gen. -ntis","portāns, portantis «que lleva, llevando»"],
+        ["Perfecto","no existe (solo en los deponentes)","hortātus «habiendo exhortado»"],
+        ["Futuro","tema de supino + -ūrus, -a, -um","portātūrus «que va a llevar»"]]},
+      {h:"Pasiva", filas:[
+        ["Presente","no existe (se usa una subordinada)","dum portātur «mientras es llevado»"],
+        ["Perfecto","tema de supino + -us, -a, -um","portātus «llevado»"],
+        ["Futuro","gerundivo: tema de presente + -ndus, -a, -um","portandus «que debe ser llevado»"]]}]}},
+    {tabla:{cols:[["portō","1.ª"],["doceō","2.ª"],["trahō","3.ª"],["audiō","4.ª"],["capiō","mixta"]], plano:true, des:false, grupos:[
+      {h:"Activa", filas:[
+        ["Presente","portāns","docēns","trahēns","audiēns","capiēns"],
+        ["Futuro","portātūrus","doctūrus","tractūrus","audītūrus","captūrus"]]},
+      {h:"Pasiva", filas:[
+        ["Perfecto","portātus","doctus","tractus","audītus","captus"],
+        ["Futuro (gerundivo)","portandus","docendus","trahendus","audiendus","capiendus"]]}]}},
+    {nota:"<b>Declinación:</b> el participio presente se declina como <i>ingēns</i> (3.ª, una terminación): <span class='la'>portāns, portantis</span>; ablativo en <i>-e</i> cuando funciona como verbo (<span class='la'>ā servō portante</span>) y en <i>-ī</i> cuando funciona como adjetivo. Los otros tres se declinan como <i>bonus, -a, -um</i>: <span class='la'>portātus, portāta, portātum</span>."},
+    {txt:"<b>Ejemplo:</b> los cuatro participios de <i>portō</i>, y un deponente para el perfecto activo:"},
+    {det:true, lista:[
+      ["servus epistulam portāns intrāvit.","El esclavo entró <b>llevando</b> la carta. <i>(presente activo: simultáneo)</i>"],
+      ["servus epistulam portātūrus intrāvit.","El esclavo entró <b>dispuesto a llevar</b> la carta. <i>(futuro activo: posterior, intención)</i>"],
+      ["epistula ā servō portāta ad dominum pervēnit.","La carta, <b>llevada</b> por el esclavo, llegó al amo. <i>(perfecto pasivo: anterior)</i>"],
+      ["epistula ā servō portanda est.","La carta <b>debe ser llevada</b> por el esclavo. <i>(gerundivo con sum: obligación)</i>"],
+      ["dux mīlitēs hortātus proelium commīsit.","El general, <b>tras exhortar</b> a los soldados, entabló combate. <i>(perfecto de deponente, sentido activo)</i>"]]},
+    {nota:"<b>Ablativo absoluto:</b> un participio y un nombre en ablativo, sin relación gramatical con el resto de la oración: <span class='la'>epistulā portātā, servus discessit</span> «llevada la carta, el esclavo se marchó» / «después de llevar la carta…»."}]},
+  {id:"v-ger", n:"·", t:"Gerundio y gerundivo", b:[
+    {txt:"El <b>gerundio</b> es un <b>sustantivo verbal activo</b>: equivale al infinitivo español usado como nombre («el llevar», «llevando»). Solo tiene singular y le falta el nominativo, que se suple con el infinitivo (<span class='la'>errāre hūmānum est</span> «errar es humano»)."},
+    {tabla:{cols:[["portō","1.ª"],["doceō","2.ª"],["trahō","3.ª"],["audiō","4.ª"],["capiō","mixta"]], plano:true, des:false, grupos:[
+      {h:"Gerundio: tema de presente + -nd-ī, -ō, -um, -ō", filas:[
+        ["genitivo","portandī","docendī","trahendī","audiendī","capiendī"],
+        ["dativo","portandō","docendō","trahendō","audiendō","capiendō"],
+        ["acusativo","ad portandum","ad docendum","ad trahendum","ad audiendum","ad capiendum"],
+        ["ablativo","portandō","docendō","trahendō","audiendō","capiendō"]]},
+      {h:"Gerundivo: tema de presente + -ndus, -a, -um", filas:[
+        ["nominativo","portandus, -a, -um","docendus, -a, -um","trahendus, -a, -um","audiendus, -a, -um","capiendus, -a, -um"]]}]}},
+    {tabla:{cols:[["Uso",""],["Ejemplo",""]], plano:true, des:false, grupos:[
+      {h:"Gerundio", filas:[
+        ["genitivo","complemento de un nombre o adjetivo","ars scrībendī «el arte de escribir»"],
+        ["genitivo + causā","finalidad","discendī causā «para aprender»"],
+        ["ad + acusativo","finalidad","ad discendum «para aprender»"],
+        ["ablativo","modo o instrumento","docendō discimus «enseñando aprendemos»"]]},
+      {h:"Gerundivo", filas:[
+        ["concertado","sustituye al gerundio con complemento directo","ad pācem petendam «para pedir la paz»"],
+        ["con sum","obligación (perifrástica pasiva)","epistula portanda est «hay que llevar la carta»"],
+        ["predicativo","con cūrō, dō, trādō: «hacer que algo se haga»","pontem faciendum cūrāvit «mandó hacer un puente»"]]}]}},
+    {nota:"<b>Gerundio o gerundivo.</b> Con complemento directo se prefiere el gerundivo, que <b>concierta</b> con ese complemento en género, número y caso: en vez de <span class='la'>cupidus videndī urbem</span> se dice <span class='la'>cupidus urbis videndae</span> «deseoso de ver la ciudad». Se traducen igual: el gerundivo concertado no tiene aquí sentido de obligación."},
+    {det:true, lista:[
+      ["Rōmānī ad urbem capiendam vēnērunt.","Los romanos vinieron <b>para tomar</b> la ciudad. <i>(gerundivo concertado con urbem)</i>"],
+      ["cōnsilium urbis capiendae cēpērunt.","Tomaron la decisión <b>de tomar</b> la ciudad. <i>(genitivo)</i>"],
+      ["legendō et scrībendō proficimus.","Progresamos <b>leyendo y escribiendo</b>. <i>(gerundio en ablativo)</i>"],
+      ["tempus legendī nōn habeō.","No tengo tiempo <b>de leer</b>. <i>(gerundio en genitivo)</i>"]]}]},
+  {id:"v-perif", n:"·", t:"Conjugación perifrástica", b:[
+    {txt:"Se forma con un adjetivo verbal y el verbo <i>sum</i> en cualquier tiempo. La <b>activa</b> (participio futuro + <i>sum</i>) expresa <b>intención o inminencia</b>; la <b>pasiva</b> (gerundivo + <i>sum</i>), <b>obligación o necesidad</b>. El adjetivo concierta con el sujeto."},
+    {tabla:{cols:[["Activa: participio futuro + sum",""],["Pasiva: gerundivo + sum",""]], plano:true, des:false, grupos:[
+      {h:"Indicativo", filas:[
+        ["Presente","portātūrus sum «voy a llevar»","portandus sum «debo ser llevado»"],
+        ["Pret. imperfecto","portātūrus eram «iba a llevar»","portandus eram «debía ser llevado»"],
+        ["Futuro","portātūrus erō «estaré a punto de llevar»","portandus erō «deberé ser llevado»"],
+        ["Pret. perfecto","portātūrus fuī «estuve a punto de llevar»","portandus fuī «tuve que ser llevado»"],
+        ["Pret. pluscuamperfecto","portātūrus fueram «había estado a punto de llevar»","portandus fueram «había tenido que ser llevado»"]]},
+      {h:"Subjuntivo", filas:[
+        ["Presente","portātūrus sim","portandus sim"],
+        ["Pret. imperfecto","portātūrus essem","portandus essem"]]},
+      {h:"Infinitivo", filas:[
+        ["Presente","portātūrum esse «ir a llevar»","portandum esse «tener que ser llevado»"],
+        ["Perfecto","portātūrum fuisse «haber ido a llevar»","portandum fuisse «haber tenido que ser llevado»"]]}]}},
+    {nota:"<b>Activa en subjuntivo:</b> suple el futuro, que el subjuntivo no tiene, sobre todo en interrogativas indirectas: <span class='la'>nesciō quid factūrus sit</span> «no sé qué va a hacer» / «qué hará»."},
+    {nota:"<b>Pasiva con dativo agente:</b> la persona que tiene la obligación va en <b>dativo</b>, no en ablativo con <i>ā/ab</i>: <span class='la'>mihi epistula portanda est</span> «la carta debe ser llevada por mí» → «<b>tengo que</b> llevar la carta». Con verbos intransitivos es <b>impersonal</b>, en neutro singular: <span class='la'>nōbīs pugnandum est</span> «tenemos que luchar»; <span class='la'>eundum est</span> «hay que ir»."},
+    {det:true, lista:[
+      ["mīlitēs pugnātūrī sunt.","Los soldados <b>van a luchar</b>. <i>(activa: inminencia)</i>"],
+      ["dux castra mōtūrus erat.","El general <b>iba a mover</b> el campamento. <i>(activa: intención en el pasado)</i>"],
+      ["Carthāgō dēlenda est.","Cartago <b>debe ser destruida</b>. <i>(pasiva: obligación; Catón)</i>"],
+      ["omnibus moriendum est.","Todos <b>tienen que morir</b>. <i>(impersonal, con dativo agente)</i>"],
+      ["haec epistula tibi legenda erat.","<b>Tenías que leer</b> esta carta. <i>(dativo agente tibi)</i>"]]}]}
 ]},
 {id:"irregulares", t:"Irregulares", h:"Verbos <i>irregulares</i>", sub:"sum, possum, eō, volō, ferō y fīō.", sub2:[["i-ind","Indicativo"],["i-sub","Subjuntivo"]], aps:[
   {id:"i-ind", n:"9.1", t:"Indicativo", mod:"<b>sum</b> «soy» · <b>possum</b> «puedo» · <b>eō</b> «voy» · <b>volō</b> «quiero» · <b>ferō</b> «llevo» · <b>fīō</b> «soy hecho, me convierto en»", b:[
@@ -661,7 +785,7 @@ function bloque(b, sec, apT, apId){
   if (b.txt) return '<p class="txt det">' + b.txt + "</p>";
   if (b.nota) return '<p class="nota det">' + b.nota + "</p>";
   if (b.ref) return '<p class="ref det">' + esc(b.ref) + "</p>";
-  if (b.lista) return '<dl class="lista">' + b.lista.map(([a, d]) => "<dt>" + (/[ā-ū]|^[a-z]+$/.test(a) && !/\)/.test(a) ? '<span class="la">' + esc(a) + "</span>" : esc(a)) + "</dt><dd>" + d + "</dd>").join("") + "</dl>";
+  if (b.lista) return '<dl class="lista' + (b.det ? " det" : "") + '">' + b.lista.map(([a, d]) => "<dt>" + (/[ā-ū]|^[a-z]+$/.test(a) && !/\)/.test(a) ? '<span class="la">' + esc(a) + "</span>" : esc(a)) + "</dt><dd>" + d + "</dd>").join("") + "</dl>";
   if (b.cita) return '<div class="cita det">' + b.cita[0] + '<span class="es">' + esc(b.cita[1]) + "</span></div>";
   if (b.ej) return '<div class="ej det"><div class="ej-h">Ejercicio · ' + esc(b.ej.t) + '<button class="act" data-sol>Ver soluciones</button></div><ol>' + b.ej.items.map(([e, s]) => "<li>" + e + '<span class="sol">' + esc(s) + "</span></li>").join("") + "</ol></div>";
   return "";
